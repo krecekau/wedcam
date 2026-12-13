@@ -313,16 +313,28 @@
             </div>
 
             <!-- Film Filter Selector Strip -->
-            <div class="bg-stone-950 pt-2.5 pb-1 px-4 border-t border-stone-900">
-                <div class="flex items-center justify-center gap-2 overflow-x-auto no-scrollbar">
+            <div class="bg-stone-950 pt-2.5 pb-1 px-3 border-t border-stone-900">
+                <div class="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5">
                     <button type="button" onclick="setFilter('kodak')" data-filter="kodak" class="filter-chip px-3 py-1.5 rounded-full text-xs font-semibold bg-gold text-charcoal transition shrink-0 cursor-pointer">
                         Warm Film
+                    </button>
+                    <button type="button" onclick="setFilter('golden')" data-filter="golden" class="filter-chip px-3 py-1.5 rounded-full text-xs font-semibold bg-stone-900 text-stone-400 hover:text-white transition shrink-0 cursor-pointer">
+                        Golden Hour
+                    </button>
+                    <button type="button" onclick="setFilter('vintage90')" data-filter="vintage90" class="filter-chip px-3 py-1.5 rounded-full text-xs font-semibold bg-stone-900 text-stone-400 hover:text-white transition shrink-0 cursor-pointer">
+                        90s Retro
+                    </button>
+                    <button type="button" onclick="setFilter('pastel')" data-filter="pastel" class="filter-chip px-3 py-1.5 rounded-full text-xs font-semibold bg-stone-900 text-stone-400 hover:text-white transition shrink-0 cursor-pointer">
+                        Soft Pastel
+                    </button>
+                    <button type="button" onclick="setFilter('cinematic')" data-filter="cinematic" class="filter-chip px-3 py-1.5 rounded-full text-xs font-semibold bg-stone-900 text-stone-400 hover:text-white transition shrink-0 cursor-pointer">
+                        Cinematic Teal
                     </button>
                     <button type="button" onclick="setFilter('bw')" data-filter="bw" class="filter-chip px-3 py-1.5 rounded-full text-xs font-semibold bg-stone-900 text-stone-400 hover:text-white transition shrink-0 cursor-pointer">
                         Classic B&amp;W
                     </button>
-                    <button type="button" onclick="setFilter('golden')" data-filter="golden" class="filter-chip px-3 py-1.5 rounded-full text-xs font-semibold bg-stone-900 text-stone-400 hover:text-white transition shrink-0 cursor-pointer">
-                        Golden Hour
+                    <button type="button" onclick="setFilter('noir')" data-filter="noir" class="filter-chip px-3 py-1.5 rounded-full text-xs font-semibold bg-stone-900 text-stone-400 hover:text-white transition shrink-0 cursor-pointer">
+                        High Noir
                     </button>
                     <button type="button" onclick="setFilter('natural')" data-filter="natural" class="filter-chip px-3 py-1.5 rounded-full text-xs font-semibold bg-stone-900 text-stone-400 hover:text-white transition shrink-0 cursor-pointer">
                         Natural
@@ -364,20 +376,14 @@
         ========================================================== -->
         <section id="screen-review" class="hidden flex-1 flex flex-col justify-between p-5 bg-charcoal text-white min-h-[100dvh]">
             <div class="flex items-center justify-between">
-                <span class="text-xs font-mono uppercase tracking-widest text-amber-400">Pratinjau Kenangan</span>
+                <span class="text-xs font-mono uppercase tracking-widest text-amber-400">Hasil Cetak Lensa Kenangan</span>
                 <span id="review-shot-number" class="text-xs text-stone-400">Foto #1 dari 10</span>
             </div>
 
-            <!-- Lensa Kenangan Frame Preview -->
+            <!-- Lensa Kenangan Rendered Paper Frame Preview -->
             <div class="my-auto py-3 flex justify-center">
-                <div class="w-[75vw] max-w-[285px] bg-[#FDFBF7] p-3 pb-8 rounded-xl kenangan-shadow transform -rotate-1">
-                    <div class="aspect-[3/4] w-full bg-stone-900 rounded-md overflow-hidden mb-3 shadow-inner">
-                        <img id="review-image" src="" alt="Preview Foto" class="w-full h-full object-cover">
-                    </div>
-                    <div class="flex items-center justify-between px-1 text-charcoal">
-                        <span id="review-caption-guest" class="font-serif italic text-xs font-semibold truncate max-w-[65%]">Oleh: Tamu Undangan</span>
-                        <span id="review-caption-filter" class="font-mono text-[10px] text-stone-500 uppercase">WARM FILM</span>
-                    </div>
+                <div class="w-[76vw] max-w-[295px] rounded-xl kenangan-shadow transform -rotate-1 overflow-hidden bg-[#FDFBF7]">
+                    <img id="review-image" src="" alt="Preview Foto Bingkai" class="w-full h-auto block">
                 </div>
             </div>
 
@@ -1478,36 +1484,160 @@ function jsonResponse(obj) {
                     src: photo.dataUrl,
                     guest: photo.guestName,
                     meta: `FOTO #${idx + 1} · ${(photo.filter || 'FILM').toUpperCase()}`
-                }).replace(/'/g, "&#39;")})' class="bg-[#FDFBF7] p-2 pb-5 rounded-xl kenangan-shadow border border-stone-200/80 cursor-pointer active:scale-95 transition">
-                    <div class="aspect-[3/4] w-full bg-stone-900 rounded-md overflow-hidden mb-2">
-                        <img src="${photo.dataUrl}" alt="Foto ${idx + 1}" class="w-full h-full object-cover">
-                    </div>
-                    <div class="flex items-center justify-between px-0.5">
-                        <span class="font-mono text-[10px] font-bold text-stone-600">#${String(idx + 1).padStart(2, '0')}</span>
-                        <span class="text-[10px] font-semibold text-emerald-600">Drive ✓</span>
-                    </div>
+                }).replace(/'/g, "&#39;")})' class="rounded-xl kenangan-shadow overflow-hidden bg-[#FDFBF7] cursor-pointer active:scale-95 transition relative">
+                    <img src="${photo.dataUrl}" alt="Foto ${idx + 1}" class="w-full h-auto block">
+                    <span class="absolute top-2 right-2 px-1.5 py-0.5 rounded bg-black/65 text-emerald-300 text-[9px] font-bold backdrop-blur-sm">Drive ✓</span>
                 </div>
             `).join('');
         }
+        function startViewfinderCanvasLoop() {
+            const video = document.getElementById('camera-video');
+            const canvas = document.getElementById('viewfinder-canvas');
+            const ctx = canvas.getContext('2d', { willReadFrequently: true });
+
+            function drawFrame() {
+                if (!state.stream) return;
+
+                if (video.readyState >= video.HAVE_CURRENT_DATA && video.videoWidth > 0 && video.videoHeight > 0) {
+                    const targetRatio = 3 / 4;
+                    const vw = video.videoWidth;
+                    const vh = video.videoHeight;
+                    const videoRatio = vw / vh;
+
+                    let sx = 0, sy = 0, sw = vw, sh = vh;
+                    if (videoRatio > targetRatio) {
+                        sw = vh * targetRatio;
+                        sx = (vw - sw) / 2;
+                    } else {
+                        sh = vw / targetRatio;
+                        sy = (vh - sh) / 2;
+                    }
+
+                    ctx.save();
+                    if (state.facingMode === 'user') {
+                        ctx.translate(canvas.width, 0);
+                        ctx.scale(-1, 1);
+                    }
+                    ctx.drawImage(video, sx, sy, sw, sh, 0, 0, canvas.width, canvas.height);
+                    ctx.restore();
+
+                    // Apply universal pixel-level color grading (works 100% on iOS Safari & Android)
+                    applyFilmPixelEffect(ctx, canvas.width, canvas.height, state.currentFilter);
+                }
+
+                state.renderLoopId = requestAnimationFrame(drawFrame);
+            }
+
+            state.renderLoopId = requestAnimationFrame(drawFrame);
+        }
+
+        async function flipCamera() {
+            state.facingMode = state.facingMode === 'environment' ? 'user' : 'environment';
+            await initCameraStream();
+        }
 
         /**
-         * ============================================================================
-         * 7. BRIDE / GROOM PROTECTED PANEL, AUTO-UPDATE & SETTINGS
-         * ============================================================================
+         * Universal Pixel-Level Color Grading & Film Grain Engine
+         * Bypasses iOS Safari's lack of support for CanvasRenderingContext2D.filter
          */
-        function openBrideModal() {
-            const modal = document.getElementById('modal-bride');
-            modal.classList.remove('hidden');
+        function applyFilmPixelEffect(ctx, width, height, filterName) {
+            if (!filterName || filterName === 'natural') return;
 
-            const isUnlocked = sessionStorage.getItem(SESSION_KEYS.BRIDE_UNLOCKED) === 'true';
-            if (isUnlocked) {
-                showUnlockedBridePanel();
-            } else {
-                document.getElementById('bride-pin-section').classList.remove('hidden');
-                document.getElementById('bride-settings-content').classList.add('hidden');
-                document.getElementById('bride-password-input').value = '';
-                checkLockoutStatus();
-                setTimeout(() => document.getElementById('bride-password-input').focus(), 100);
+            const imgData = ctx.getImageData(0, 0, width, height);
+            const data = imgData.data;
+
+            for (let i = 0; i < data.length; i += 4) {
+                let r = data[i];
+                let g = data[i + 1];
+                let b = data[i + 2];
+
+                switch (filterName) {
+                    case 'kodak': {
+                        // Warm Film: rich golden highlights, warm skin tones, gentle contrast
+                        r = (r - 128) * 1.08 + 128 + 14;
+                        g = (g - 128) * 1.06 + 128 + 6;
+                        b = (b - 128) * 1.04 + 128 - 12;
+                        break;
+                    }
+                    case 'golden': {
+                        // Golden Hour: dreamy sunset amber glow
+                        r = r * 1.14 + 16;
+                        g = g * 1.06 + 8;
+                        b = b * 0.85;
+                        break;
+                    }
+                    case 'vintage90': {
+                        // 90s Retro: faded matte blacks, nostalgic warm-green cast
+                        r = (r - 128) * 0.92 + 136 + 10;
+                        g = (g - 128) * 0.94 + 138 + 6;
+                        b = (b - 128) * 0.88 + 142 - 8;
+                        break;
+                    }
+                    case 'pastel': {
+                        // Soft Pastel: airy bright highlights & romantic blush tint
+                        r = r * 0.92 + 28;
+                        g = g * 0.92 + 24;
+                        b = b * 0.94 + 26;
+                        break;
+                    }
+                    case 'cinematic': {
+                        // Cinematic Teal & Orange: warm skin, cool teal shadows
+                        const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+                        if (lum < 120) {
+                            r = r * 0.90;
+                            g = g * 1.04 + 5;
+                            b = b * 1.12 + 12;
+                        } else {
+                            r = r * 1.10 + 10;
+                            g = g * 1.02 + 3;
+                            b = b * 0.90;
+                        }
+                        r = (r - 128) * 1.10 + 128;
+                        g = (g - 128) * 1.08 + 128;
+                        b = (b - 128) * 1.08 + 128;
+                        break;
+                    }
+                    case 'bw': {
+                        // Classic B&W: smooth silver halide monochrome
+                        const gray = 0.299 * r + 0.587 * g + 0.114 * b;
+                        const cGray = (gray - 128) * 1.22 + 130;
+                        r = g = b = cGray;
+                        break;
+                    }
+                    case 'noir': {
+                        // High Noir: dramatic deep contrast black & white
+                        const gray = 0.299 * r + 0.587 * g + 0.114 * b;
+                        const cGray = (gray - 128) * 1.52 + 122;
+                        r = g = b = cGray;
+                        break;
+                    }
+                }
+
+                data[i] = r < 0 ? 0 : r > 255 ? 255 : r;
+                data[i + 1] = g < 0 ? 0 : g > 255 ? 255 : g;
+                data[i + 2] = b < 0 ? 0 : b > 255 ? 255 : b;
+            }
+
+            ctx.putImageData(imgData, 0, 0);
+
+            // Subtle vignette & romantic light leak for film authenticity
+            if (filterName === 'kodak' || filterName === 'vintage90' || filterName === 'noir' || filterName === 'cinematic') {
+                const grad = ctx.createRadialGradient(
+                    width / 2, height / 2, width * 0.35,
+                    width / 2, height / 2, width * 0.85
+                );
+                grad.addColorStop(0, 'rgba(0,0,0,0)');
+                grad.addColorStop(1, filterName === 'noir' ? 'rgba(0,0,0,0.42)' : 'rgba(0,0,0,0.22)');
+                ctx.fillStyle = grad;
+                ctx.fillRect(0, 0, width, height);
+            }
+
+            if (filterName === 'golden' || filterName === 'vintage90') {
+                const leak = ctx.createLinearGradient(0, 0, width * 0.55, height * 0.45);
+                leak.addColorStop(0, 'rgba(255, 145, 65, 0.22)');
+                leak.addColorStop(1, 'rgba(255, 145, 65, 0)');
+                ctx.fillStyle = leak;
+                ctx.fillRect(0, 0, width, height);
             }
         }
 
@@ -1838,16 +1968,181 @@ function jsonResponse(obj) {
 
         /**
          * ============================================================================
-         * 8. LIGHTBOX PREVIEW
+         * 6. PHOTO CAPTURE, PAPER INSTAX FRAME RENDERING & GOOGLE DRIVE UPLOAD
          * ============================================================================
          */
-        function openLightbox(item) {
-            const modal = document.getElementById('modal-lightbox');
-            document.getElementById('lightbox-img').src = item.src;
-            document.getElementById('lightbox-guest').textContent = item.guest || 'Tamu Undangan';
-            document.getElementById('lightbox-meta').textContent = item.meta || 'LENSA KENANGAN';
-            document.getElementById('lightbox-download').href = item.src;
-            modal.classList.remove('hidden');
+        function composePaperPrintCanvas(sourceDrawable, sx, sy, sw, sh, mirrorHorizontal) {
+            // 1. Render cropped 3:4 photo onto an internal photo buffer first
+            const photoW = 860;
+            const photoH = 1146; // Exact 3:4 photo window
+            const photoBuf = document.createElement('canvas');
+            photoBuf.width = photoW;
+            photoBuf.height = photoH;
+            const pCtx = photoBuf.getContext('2d', { willReadFrequently: true });
+
+            pCtx.save();
+            if (mirrorHorizontal) {
+                pCtx.translate(photoW, 0);
+                pCtx.scale(-1, 1);
+            }
+            pCtx.drawImage(sourceDrawable, sx, sy, sw, sh, 0, 0, photoW, photoH);
+            pCtx.restore();
+
+            // Apply the exact same pixel-level film filter as live viewfinder
+            applyFilmPixelEffect(pCtx, photoW, photoH, state.currentFilter);
+
+            // Retro LED Date Stamp inside bottom-right of photo window
+            if (state.dateStampEnabled) {
+                pCtx.save();
+                pCtx.font = 'bold 30px "Courier Prime", monospace';
+                pCtx.fillStyle = '#FBBF24';
+                pCtx.shadowColor = 'rgba(0,0,0,0.8)';
+                pCtx.shadowBlur = 6;
+                pCtx.textAlign = 'right';
+                pCtx.fillText(getFormattedDateStamp(), photoW - 32, photoH - 32);
+                pCtx.restore();
+            }
+
+            // 2. Compose outer Instax-style Paper Frame (960 x 1360 px)
+            const frameW = 960;
+            const frameH = 1360;
+            const borderSide = 50;
+            const borderTop = 52;
+
+            const outCanvas = document.getElementById('capture-canvas');
+            outCanvas.width = frameW;
+            outCanvas.height = frameH;
+            const ctx = outCanvas.getContext('2d');
+
+            // Warm ivory textured paper background
+            ctx.fillStyle = '#FDFBF7';
+            ctx.fillRect(0, 0, frameW, frameH);
+
+            // Subtle paper grain & warm border highlight
+            ctx.strokeStyle = '#EAE3D5';
+            ctx.lineWidth = 4;
+            ctx.strokeRect(2, 2, frameW - 4, frameH - 4);
+
+            // Draw inner recessed shadow around photo slot
+            ctx.fillStyle = '#E7E0D2';
+            ctx.fillRect(borderSide - 3, borderTop - 3, photoW + 6, photoH + 6);
+
+            // Paste filtered photo into the paper frame
+            ctx.drawImage(photoBuf, borderSide, borderTop, photoW, photoH);
+
+            // Inner subtle vignette border on photo edge (authentic instant film look)
+            ctx.strokeStyle = 'rgba(28, 25, 23, 0.14)';
+            ctx.lineWidth = 2;
+            ctx.strokeRect(borderSide, borderTop, photoW, photoH);
+
+            // Bottom Paper Chin Typography (Guest Name, Couple Name & Filter Tag)
+            const chinTop = borderTop + photoH;
+            const chinCenterY = chinTop + (frameH - chinTop) / 2;
+
+            // Left: Handwritten-style Guest Credit
+            ctx.save();
+            ctx.fillStyle = '#1C1917';
+            ctx.font = 'italic bold 32px "Playfair Display", Georgia, serif';
+            ctx.textAlign = 'left';
+            ctx.textBaseline = 'middle';
+            const guestLabel = `Oleh: ${state.guestName || 'Tamu Undangan'}`;
+            ctx.fillText(guestLabel.slice(0, 28), borderSide + 6, chinCenterY - 14);
+
+            // Sub-caption: Couple names
+            ctx.fillStyle = '#78716C';
+            ctx.font = '500 21px "Plus Jakarta Sans", sans-serif';
+            ctx.fillText(state.settings.coupleNames || 'Wedding Memory', borderSide + 6, chinCenterY + 24);
+            ctx.restore();
+
+            // Right: Monospace Film Stamp
+            ctx.save();
+            ctx.fillStyle = '#A8A29E';
+            ctx.font = 'bold 20px "Courier Prime", monospace';
+            ctx.textAlign = 'right';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('LENSA KENANGAN', frameW - borderSide - 6, chinCenterY - 14);
+
+            ctx.fillStyle = '#C59B27';
+            ctx.font = 'bold 19px "Courier Prime", monospace';
+            ctx.fillText((state.currentFilter || 'FILM').toUpperCase(), frameW - borderSide - 6, chinCenterY + 24);
+            ctx.restore();
+
+            return outCanvas.toDataURL('image/jpeg', 0.88);
+        }
+
+        function capturePhoto() {
+            if (state.photos.length >= MAX_PHOTOS) {
+                showToast('Kuota 10 foto sudah penuh!', 'warning');
+                return;
+            }
+
+            const video = document.getElementById('camera-video');
+            if (!state.stream || video.videoWidth === 0) {
+                const nativeInput = document.getElementById('native-camera-input');
+                if (nativeInput) nativeInput.click();
+                return;
+            }
+
+            playShutterSoundAndFlash();
+
+            const targetRatio = 3 / 4;
+            const vw = video.videoWidth;
+            const vh = video.videoHeight;
+            const videoRatio = vw / vh;
+
+            let sx = 0, sy = 0, sw = vw, sh = vh;
+            if (videoRatio > targetRatio) {
+                sw = vh * targetRatio;
+                sx = (vw - sw) / 2;
+            } else {
+                sh = vw / targetRatio;
+                sy = (vh - sh) / 2;
+            }
+
+            state.pendingDataUrl = composePaperPrintCanvas(
+                video, sx, sy, sw, sh, state.facingMode === 'user'
+            );
+            openReviewScreen();
+        }
+
+        function handleNativeFileSelect(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                const img = new Image();
+                img.onload = function () {
+                    const targetRatio = 3 / 4;
+                    const iw = img.width;
+                    const ih = img.height;
+                    const imgRatio = iw / ih;
+
+                    let sx = 0, sy = 0, sw = iw, sh = ih;
+                    if (imgRatio > targetRatio) {
+                        sw = ih * targetRatio;
+                        sx = (iw - sw) / 2;
+                    } else {
+                        sh = iw / targetRatio;
+                        sy = (ih - sh) / 2;
+                    }
+
+                    state.pendingDataUrl = composePaperPrintCanvas(
+                        img, sx, sy, sw, sh, false
+                    );
+                    openReviewScreen();
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+            event.target.value = '';
+        }
+
+        function openReviewScreen() {
+            const nextShot = state.photos.length + 1;
+            document.getElementById('review-shot-number').textContent = `Foto #${nextShot} dari ${MAX_PHOTOS}`;
+            document.getElementById('review-image').src = state.pendingDataUrl;
+            switchScreen('review');
         }
 
         function closeLightbox(event) {
