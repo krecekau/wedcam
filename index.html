@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Lensa Kenangan — Wedding POV Camera</title>
+    <title>Memory Lens — Wedding POV Camera</title>
     
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -108,19 +108,32 @@
              SCREEN 1: WELCOME / GUEST CHECK-IN
         ========================================================== -->
         <section id="screen-welcome" class="flex-1 flex flex-col justify-between p-6 transition-opacity duration-300">
-            <!-- Top Bar: Badge & Bride Panel Button -->
-            <div class="flex items-center justify-between">
-                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-sand text-xs font-medium text-stone-700">
+            <!-- Top Bar: App Name, Language Toggle & Bride Panel Button -->
+            <div class="flex items-center justify-between gap-2">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-sand text-xs font-medium text-stone-700 shrink-0">
                     <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                    Lensa Kenangan
+                    Memory Lens
                 </span>
-                <button type="button" id="btn-open-bride" onclick="openBrideModal()" class="px-3.5 py-2 rounded-full bg-white border border-stone-200 text-stone-700 hover:text-charcoal hover:border-gold transition shadow-sm flex items-center gap-1.5 text-xs font-semibold cursor-pointer active:scale-95">
-                    <svg class="w-4 h-4 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
-                    </svg>
-                    <span>Pengantin</span>
-                </button>
+
+                <div class="flex items-center gap-1.5">
+                    <!-- Language Toggle Switch (ID / EN) -->
+                    <div class="inline-flex rounded-full bg-sand p-0.5 border border-stone-200/80 shadow-inner" role="group" aria-label="Language Switcher">
+                        <button type="button" id="lang-btn-id" onclick="setLanguage('id')" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-charcoal text-cream transition cursor-pointer">
+                            ID
+                        </button>
+                        <button type="button" id="lang-btn-en" onclick="setLanguage('en')" class="px-2.5 py-1 rounded-full text-[11px] font-bold text-stone-600 hover:text-charcoal transition cursor-pointer">
+                            EN
+                        </button>
+                    </div>
+
+                    <button type="button" id="btn-open-bride" onclick="openBrideModal()" class="px-3 py-1.5 rounded-full bg-white border border-stone-200 text-stone-700 hover:text-charcoal hover:border-gold transition shadow-sm flex items-center gap-1.5 text-xs font-semibold cursor-pointer active:scale-95">
+                        <svg class="w-3.5 h-3.5 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                        </svg>
+                        <span id="txt-bride-btn">Pengantin</span>
+                    </button>
+                </div>
             </div>
 
             <!-- Center Hero Content -->
@@ -132,38 +145,38 @@
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"></path>
                     </svg>
                     <span class="absolute -top-2 -right-2 bg-terracotta text-white font-mono text-xs font-bold px-2 py-0.5 rounded-full shadow">
-                        10 SHOT
+                        23 SHOT
                     </span>
                 </div>
 
-                <p class="text-xs uppercase tracking-[0.22em] text-stone-500 font-semibold mb-1.5">The Wedding of</p>
+                <p id="txt-wedding-of" class="text-xs uppercase tracking-[0.22em] text-stone-500 font-semibold mb-1.5">Holy Matrimony of</p>
                 <h1 id="display-couple-names" class="font-serif text-3xl sm:text-4xl font-bold text-charcoal tracking-tight mb-1.5">
-                    Raka &amp; Nadya
+                    Kevin &amp; Lala
                 </h1>
                 <p id="display-wedding-date" class="text-sm text-stone-500 mb-5">Sabtu, 13 Desember 2026</p>
 
                 <!-- Info Card -->
                 <div class="bg-white/95 border border-stone-200/80 rounded-2xl p-4 text-left shadow-sm mb-5">
-                    <p class="text-sm text-stone-700 leading-relaxed mb-3">
-                        Jadilah fotografer pribadi kami hari ini! Anda memiliki <strong class="text-charcoal font-semibold">10 jepretan Lensa Kenangan</strong> untuk mengabadikan momen candid terbaik.
+                    <p id="txt-welcome-desc" class="text-sm text-stone-700 leading-relaxed mb-3">
+                        Jadilah fotografer pribadi kami hari ini! Anda memiliki <strong class="text-charcoal font-semibold">23 jepretan Memory Lens</strong> untuk mengabadikan momen candid terbaik.
                     </p>
                     <div class="flex items-center gap-2 text-xs text-stone-600 bg-sand/70 p-2.5 rounded-xl">
                         <svg class="w-4 h-4 text-gold shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path>
                         </svg>
-                        <span>Foto otomatis masuk ke Google Drive Mempelai.</span>
+                        <span id="txt-drive-note">Foto otomatis masuk ke Google Drive Mempelai.</span>
                     </div>
                 </div>
 
                 <!-- Guest Name Input -->
                 <div class="text-left mb-3">
-                    <label for="guest-name-input" class="block text-xs font-semibold uppercase tracking-wider text-stone-600 mb-1.5 ml-1">
+                    <label id="txt-guest-label" for="guest-name-input" class="block text-xs font-semibold uppercase tracking-wider text-stone-600 mb-1.5 ml-1">
                         Nama Anda (Tamu Undangan)
                     </label>
                     <input 
                         type="text" 
                         id="guest-name-input" 
-                        placeholder="Contoh: Budi Santoso / Sahabat Kampus" 
+                        placeholder="Contoh: Tony Stark/Besanan Avengers" 
                         maxlength="35"
                         class="w-full px-4 py-3.5 rounded-xl bg-white border border-stone-300 text-charcoal placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-gold focus:border-transparent text-sm shadow-sm"
                     >
@@ -177,17 +190,17 @@
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path>
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"></path>
                     </svg>
-                    <span id="start-btn-text">Buka Kamera (Sisa 10 Foto)</span>
+                    <span id="start-btn-text">Buka Kamera (Sisa 23 Foto)</span>
                 </button>
 
                 <button type="button" id="welcome-gallery-btn" onclick="switchScreen('gallery')" class="hidden w-full py-3 px-4 rounded-xl bg-sand hover:bg-stone-200/80 text-charcoal font-medium text-sm transition flex items-center justify-center gap-2 cursor-pointer">
-                    <span>Lihat Rol Film Saya (<span id="welcome-photo-count">0</span>/10)</span>
+                    <span id="txt-view-roll">Lihat Rol Film Saya (<span id="welcome-photo-count">0</span>/23)</span>
                 </button>
             </div>
         </section>
 
         <!-- =========================================================
-             SCREEN 2: LENSA KENANGAN CAMERA VIEWFINDER
+             SCREEN 2: MEMORY LENS CAMERA VIEWFINDER
         ========================================================== -->
         <section id="screen-camera" class="hidden flex-1 flex flex-col justify-between bg-stone-950 text-white min-h-[100dvh]">
             <!-- Top Camera HUD Bar -->
@@ -203,19 +216,19 @@
                     <span class="text-gold">●</span> <span id="hud-guest-name">Tamu</span>
                 </div>
 
-                <!-- Date Stamp Toggle & LED Counter -->
+                    <!-- Date Stamp Toggle & LED Counter -->
                 <div class="flex items-center gap-2">
                     <button type="button" id="btn-toggle-date" onclick="toggleDateStamp()" class="px-2.5 py-1 rounded-lg bg-stone-900 border border-amber-500/40 text-amber-400 font-mono text-[10px] font-bold tracking-wider cursor-pointer" title="Stempel Tanggal">
                         DATE ON
                     </button>
                     <div class="px-2.5 py-1 rounded-lg bg-black border border-stone-800 flex items-center gap-1.5" title="Sisa Jepretan">
                         <span class="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse"></span>
-                        <span id="led-counter" class="font-mono text-sm font-bold text-amber-400 tracking-widest">10</span>
+                        <span id="led-counter" class="font-mono text-sm font-bold text-amber-400 tracking-widest">23</span>
                     </div>
                 </div>
             </div>
 
-            <!-- Center Viewfinder Area (Lensa Kenangan 3:4 Frame) -->
+            <!-- Center Viewfinder Area (Memory Lens 3:4 Frame) -->
             <div class="relative flex-1 min-h-0 bg-stone-950 px-4 py-3 flex flex-col items-center justify-center overflow-hidden">
                 
                 <!-- Hidden Raw Video Stream Source (Prevents iPhone Native Fullscreen Video Hijack) -->
@@ -230,10 +243,10 @@
                     disableRemotePlayback
                 ></video>
 
-                <!-- Lensa Kenangan White Card Frame -->
+                <!-- Memory Lens White Card Frame -->
                 <div class="w-[72vw] max-w-[275px] bg-[#FDFBF7] p-2.5 pb-7 rounded-xl shadow-[0_20px_50px_rgba(0,0,0,0.8)] border border-stone-200/90 flex flex-col items-center relative">
                     
-                    <!-- Lensa Kenangan 3:4 Photo Window -->
+                    <!-- Memory Lens 3:4 Photo Window -->
                     <div class="relative w-full aspect-[3/4] bg-stone-900 rounded-md overflow-hidden shadow-inner">
                         <!-- Live Canvas Viewfinder (100% Locked Inside Frame on iPhone) -->
                         <canvas 
@@ -274,23 +287,23 @@
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"></path>
                                 </svg>
                             </div>
-                            <h3 class="font-serif text-sm font-bold text-white mb-1">Kamera HP</h3>
-                            <p class="text-[11px] text-stone-400 mb-3 leading-snug">
+                            <h3 id="txt-fallback-title" class="font-serif text-sm font-bold text-white mb-1">Kamera HP</h3>
+                            <p id="txt-fallback-desc" class="text-[11px] text-stone-400 mb-3 leading-snug">
                                 Ketuk tombol di bawah untuk memotret dengan kamera HP Anda.
                             </p>
                             <label class="cursor-pointer px-3.5 py-2 rounded-xl bg-gold text-charcoal font-bold text-xs shadow-lg active:scale-95 transition inline-flex items-center gap-1.5">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
                                 </svg>
-                                <span>Ambil Foto HP</span>
+                                <span id="txt-fallback-btn">Ambil Foto HP</span>
                                 <input type="file" id="native-camera-input" accept="image/*" capture="environment" class="hidden" onchange="handleNativeFileSelect(event)">
                             </label>
                         </div>
                     </div>
 
-                    <!-- Lensa Kenangan Bottom Chin -->
+                    <!-- Memory Lens Bottom Chin -->
                     <div class="w-full pt-2 px-1 flex items-center justify-between text-stone-400">
-                        <span class="font-mono text-[9px] tracking-widest uppercase font-bold text-stone-400">LENSA KENANGAN</span>
+                        <span class="font-mono text-[9px] tracking-widest uppercase font-bold text-stone-400">MEMORY LENS</span>
                         <span class="font-serif italic text-[10px] text-stone-500">3:4 Film</span>
                     </div>
                 </div>
@@ -302,11 +315,11 @@
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
                         </svg>
                     </div>
-                    <h3 class="font-serif text-2xl font-bold text-white mb-2">Rol Film Habis (10/10)</h3>
-                    <p class="text-sm text-stone-400 max-w-xs mb-6 leading-relaxed">
-                        Terima kasih banyak! Semua 10 jepretan terbaik Anda telah terisi dan siap dinikmati oleh kedua mempelai.
+                    <h3 id="txt-quota-title" class="font-serif text-2xl font-bold text-white mb-2">Rol Film Habis (23/23)</h3>
+                    <p id="txt-quota-desc" class="text-sm text-stone-400 max-w-xs mb-6 leading-relaxed">
+                        Terima kasih banyak! Semua 23 jepretan terbaik Anda telah terisi dan siap dinikmati oleh kedua mempelai.
                     </p>
-                    <button type="button" onclick="switchScreen('gallery')" class="px-6 py-3.5 rounded-2xl bg-gold text-charcoal font-bold text-sm shadow-lg cursor-pointer">
+                    <button type="button" id="txt-quota-btn" onclick="switchScreen('gallery')" class="px-6 py-3.5 rounded-2xl bg-gold text-charcoal font-bold text-sm shadow-lg cursor-pointer">
                         Lihat Hasil Foto Saya
                     </button>
                 </div>
@@ -376,11 +389,11 @@
         ========================================================== -->
         <section id="screen-review" class="hidden flex-1 flex flex-col justify-between p-5 bg-charcoal text-white min-h-[100dvh]">
             <div class="flex items-center justify-between">
-                <span class="text-xs font-mono uppercase tracking-widest text-amber-400">Hasil Cetak Lensa Kenangan</span>
-                <span id="review-shot-number" class="text-xs text-stone-400">Foto #1 dari 10</span>
+                <span id="txt-review-label" class="text-xs font-mono uppercase tracking-widest text-amber-400">Hasil Cetak Memory Lens</span>
+                <span id="review-shot-number" class="text-xs text-stone-400">Foto #1 dari 23</span>
             </div>
 
-            <!-- Lensa Kenangan Rendered Paper Frame Preview -->
+            <!-- Memory Lens Rendered Paper Frame Preview -->
             <div class="my-auto py-3 flex justify-center">
                 <div class="w-[76vw] max-w-[295px] rounded-xl kenangan-shadow transform -rotate-1 overflow-hidden bg-[#FDFBF7]">
                     <img id="review-image" src="" alt="Preview Foto Bingkai" class="w-full h-auto block">
@@ -393,9 +406,9 @@
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path>
                     </svg>
-                    <span>Simpan ke Google Drive Mempelai</span>
+                    <span id="txt-confirm-upload">Simpan ke Google Drive Mempelai</span>
                 </button>
-                <button type="button" onclick="retakePhoto()" class="w-full py-3 px-4 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-300 font-medium text-sm transition cursor-pointer">
+                <button type="button" id="txt-retake-btn" onclick="retakePhoto()" class="w-full py-3 px-4 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-300 font-medium text-sm transition cursor-pointer">
                     Foto Ulang (Tidak Mengurangi Kuota)
                 </button>
             </div>
@@ -408,14 +421,14 @@
             <!-- Header -->
             <div class="px-5 py-4 bg-cream/90 backdrop-blur-md sticky top-0 z-20 border-b border-stone-200 flex items-center justify-between">
                 <div>
-                    <h2 class="font-serif text-xl font-bold text-charcoal">Rol Film Anda</h2>
-                    <p class="text-xs text-stone-500">Terpakai <span id="gallery-count-text" class="font-bold text-charcoal">0</span> dari 10 kuota foto</p>
+                    <h2 id="txt-gallery-title" class="font-serif text-xl font-bold text-charcoal">Rol Film Anda</h2>
+                    <p id="txt-gallery-subtitle" class="text-xs text-stone-500">Terpakai <span id="gallery-count-text" class="font-bold text-charcoal">0</span> dari 23 kuota foto</p>
                 </div>
                 <button type="button" id="btn-back-to-cam" onclick="startCameraExperience()" class="px-4 py-2 rounded-xl bg-charcoal text-cream text-xs font-semibold flex items-center gap-1.5 shadow cursor-pointer">
                     <svg class="w-4 h-4 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path>
                     </svg>
-                    <span>Ambil Foto</span>
+                    <span id="txt-take-photo-btn">Ambil Foto</span>
                 </button>
             </div>
 
@@ -614,7 +627,7 @@
                             </div>
 
                             <p class="text-[11px] text-stone-600 leading-relaxed">
-                                <strong>Penting untuk Keamanan Server:</strong> Perbarui kode di <strong>script.google.com</strong> Anda dengan kode terbaru di bawah ini, lalu klik <em>Deploy &rarr; Manage deployments &rarr; Edit &rarr; New version</em>.
+                                <strong>Penting untuk Keamanan Server &amp; Preview Gambar:</strong> Perbarui kode di <strong>script.google.com</strong> Anda dengan kode terbaru di bawah ini, lalu klik <em>Deploy &rarr; Manage deployments &rarr; Edit &rarr; New version</em>.
                             </p>
 
                             <!-- Copyable Hardened Google Apps Script Code -->
@@ -626,10 +639,28 @@ var APP_SECRET_KEY = "WEDDING_INSTAX_2026_SECURE";
 function doPost(e) {
   try {
     var data = JSON.parse(e.postData.contents);
+    var props = PropertiesService.getScriptProperties();
     
     // 1. Tolak request asing tanpa kunci aplikasi
     if (data.appKey !== APP_SECRET_KEY) {
       return jsonResponse({ status: "unauthorized", message: "Invalid app key" });
+    }
+
+    var cleanDeviceId = String(data.deviceId || "unknown").replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 40);
+    var normalizedGuest = String(data.guestName || "").trim().toLowerCase().replace(/\s+/g, " ");
+
+    // Endpoint pengecekan / klaim nama tamu per device
+    if (data.action === "claim_name") {
+      if (!normalizedGuest) {
+        return jsonResponse({ status: "error", message: "Nama kosong" });
+      }
+      var nameOwnerKey = "NAME_OWNER_" + Utilities.base64EncodeWebSafe(normalizedGuest);
+      var existingOwner = props.getProperty(nameOwnerKey);
+      if (existingOwner && existingOwner !== cleanDeviceId) {
+        return jsonResponse({ status: "name_taken", message: "Nama telah digunakan oleh perangkat lain" });
+      }
+      props.setProperty(nameOwnerKey, cleanDeviceId);
+      return jsonResponse({ status: "ok" });
     }
 
     // 2. Validasi format JPEG asli (magic bytes /9j/) & batas ukuran 3.5MB
@@ -637,16 +668,25 @@ function doPost(e) {
       return jsonResponse({ status: "rejected", message: "Invalid image format or size" });
     }
 
-    // 3. Kunci kuota maksimal 10 foto per Device ID di sisi server (anti bypass)
-    var props = PropertiesService.getScriptProperties();
-    var devKey = "DEV_" + String(data.deviceId || "unknown").replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 40);
-    var count = parseInt(props.getProperty(devKey) || "0", 10);
-    if (count >= 10) {
-      return jsonResponse({ status: "quota_exceeded", message: "Max 10 photos per device" });
+    // 3. Kunci kepemilikan nama per Device ID di server
+    if (normalizedGuest) {
+      var ownerKey = "NAME_OWNER_" + Utilities.base64EncodeWebSafe(normalizedGuest);
+      var owner = props.getProperty(ownerKey);
+      if (owner && owner !== cleanDeviceId) {
+        return jsonResponse({ status: "name_taken", message: "Nama telah digunakan" });
+      }
+      props.setProperty(ownerKey, cleanDeviceId);
     }
 
-    // 4. Sanitasi nama file & simpan ke Google Drive
-    var safeFilename = String(data.filename || ("Kenangan_" + Date.now() + ".jpg")).replace(/[^a-zA-Z0-9._-]/g, "_");
+    // 4. Kunci kuota maksimal 23 foto per Device ID di sisi server (anti bypass)
+    var devKey = "DEV_" + cleanDeviceId;
+    var count = parseInt(props.getProperty(devKey) || "0", 10);
+    if (count >= 23) {
+      return jsonResponse({ status: "quota_exceeded", message: "Max 23 photos per device" });
+    }
+
+    // 5. Sanitasi nama file, simpan ke Google Drive, dan izinkan link view untuk thumbnail
+    var safeFilename = String(data.filename || ("MemoryLens_" + Date.now() + ".jpg")).replace(/[^a-zA-Z0-9._-]/g, "_");
     var folderName = "Foto Tamu Pernikahan";
     var folders = DriveApp.getFoldersByName(folderName);
     var folder = folders.hasNext() ? folders.next() : DriveApp.createFolder(folderName);
@@ -654,6 +694,7 @@ function doPost(e) {
     var bytes = Utilities.base64Decode(data.base64);
     var blob = Utilities.newBlob(bytes, "image/jpeg", safeFilename);
     var file = folder.createFile(blob);
+    file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
 
     props.setProperty(devKey, String(count + 1));
     return jsonResponse({ status: "success", fileId: file.getId() });
@@ -664,6 +705,29 @@ function doPost(e) {
 
 function doGet(e) {
   try {
+    var action = (e && e.parameter && e.parameter.action) ? String(e.parameter.action) : "";
+
+    // Pengecekan ketersediaan nama tamu secara real-time lintas perangkat
+    if (action === "check_name") {
+      var rawGuest = (e && e.parameter && e.parameter.guestName) ? String(e.parameter.guestName) : "";
+      var reqDevice = (e && e.parameter && e.parameter.deviceId) ? String(e.parameter.deviceId).replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 40) : "";
+      var normName = rawGuest.trim().toLowerCase().replace(/\s+/g, " ");
+      if (!normName) {
+        return jsonResponse({ status: "available" });
+      }
+      var props = PropertiesService.getScriptProperties();
+      var nameOwnerKey = "NAME_OWNER_" + Utilities.base64EncodeWebSafe(normName);
+      var owner = props.getProperty(nameOwnerKey);
+      if (owner && owner !== reqDevice) {
+        return jsonResponse({ status: "name_taken", message: "Nama telah digunakan" });
+      }
+      // Daftarkan nama untuk device ini jika belum ada pemiliknya
+      if (!owner && reqDevice) {
+        props.setProperty(nameOwnerKey, reqDevice);
+      }
+      return jsonResponse({ status: "available" });
+    }
+
     var providedPwd = (e && e.parameter && e.parameter.pwd) ? String(e.parameter.pwd) : "";
     if (providedPwd !== ADMIN_PASSWORD) {
       return jsonResponse({ status: "unauthorized", message: "Password pengantin salah" });
@@ -680,6 +744,13 @@ function doGet(e) {
     var list = [];
     while (files.hasNext()) {
       var f = files.next();
+      // Pastikan file lama juga memiliki izin view agar thumbnail tidak broken
+      try {
+        if (f.getSharingAccess() !== DriveApp.Access.ANYONE_WITH_LINK) {
+          f.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+        }
+      } catch (shareErr) {}
+
       var name = f.getName();
       var parts = name.split("_");
       var guest = parts.length > 1 ? parts[1].replace(/-/g, " ") : "Tamu Undangan";
@@ -688,7 +759,8 @@ function doGet(e) {
         filename: name,
         guestName: guest,
         timestamp: f.getDateCreated().toISOString(),
-        imageUrl: "https://drive.google.com/thumbnail?id=" + f.getId() + "&sz=w800"
+        imageUrl: "https://lh3.googleusercontent.com/d/" + f.getId() + "=w800",
+        fallbackUrl: "https://drive.google.com/thumbnail?id=" + f.getId() + "&sz=w800"
       });
     }
     return jsonResponse({ status: "success", photos: list });
@@ -725,26 +797,34 @@ function jsonResponse(obj) {
         </div>
 
         <!-- =========================================================
-             LIGHTBOX MODAL: FULL LENSA KENANGAN PHOTO PREVIEW
+             LIGHTBOX MODAL: FULL MEMORY LENS PHOTO PREVIEW + UNIVERSAL SHARE
         ========================================================== -->
         <div id="modal-lightbox" class="hidden fixed inset-0 z-[75] bg-black/85 backdrop-blur-sm flex items-center justify-center p-5" onclick="closeLightbox(event)">
-            <div class="w-full max-w-[310px] bg-[#FDFBF7] p-3 rounded-2xl shadow-2xl relative" onclick="event.stopPropagation()">
+            <div class="w-full max-w-[320px] bg-[#FDFBF7] p-3 rounded-2xl shadow-2xl relative" onclick="event.stopPropagation()">
                 <button type="button" onclick="closeLightbox()" class="absolute -top-3 -right-3 w-8 h-8 rounded-full bg-charcoal text-white flex items-center justify-center shadow-lg cursor-pointer">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
                     </svg>
                 </button>
                 <div class="w-full bg-stone-100 rounded-lg overflow-hidden mb-3">
-                    <img id="lightbox-img" src="" alt="Pratinjau Lensa Kenangan" class="w-full h-auto block">
+                    <img id="lightbox-img" src="" alt="Memory Lens Preview" class="w-full h-auto block">
                 </div>
-                <div class="flex items-center justify-between px-1">
-                    <div>
-                        <p id="lightbox-guest" class="font-serif italic text-sm font-bold text-charcoal">Tamu Undangan</p>
+                <div class="flex items-center justify-between gap-2 px-1">
+                    <div class="min-w-0">
+                        <p id="lightbox-guest" class="font-serif italic text-sm font-bold text-charcoal truncate">Tamu Undangan</p>
                         <p id="lightbox-meta" class="font-mono text-[10px] text-stone-500">WARM FILM</p>
                     </div>
-                    <a id="lightbox-download" href="#" download="lensa-kenangan.jpg" class="px-3 py-1.5 rounded-lg bg-charcoal text-cream text-xs font-semibold">
-                        Unduh
-                    </a>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <button type="button" id="lightbox-share-btn" onclick="shareCurrentLightboxPhoto()" class="px-3 py-1.5 rounded-lg bg-gold text-charcoal text-xs font-bold flex items-center gap-1 shadow-sm cursor-pointer active:scale-95 transition">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"></path>
+                            </svg>
+                            <span id="txt-lightbox-share">Share</span>
+                        </button>
+                        <a id="lightbox-download" href="#" download="MemoryLens.jpg" class="px-3 py-1.5 rounded-lg bg-charcoal text-cream text-xs font-semibold">
+                            <span id="txt-lightbox-download">Unduh</span>
+                        </a>
+                    </div>
                 </div>
             </div>
         </div>
@@ -756,12 +836,93 @@ function jsonResponse(obj) {
     <script>
         /**
          * ============================================================================
-         * 1. SECURITY CRYPTOGRAPHY & DEVICE FINGERPRINTING
+         * 1. BILINGUAL DICTIONARY (BAHASA INDONESIA & ENGLISH)
+         * ============================================================================
+         */
+        const I18N = {
+            id: {
+                brideBtn: 'Pengantin',
+                weddingOf: 'Holy Matrimony of',
+                welcomeDesc: 'Jadilah fotografer pribadi kami hari ini! Anda memiliki <strong class="text-charcoal font-semibold">23 jepretan Memory Lens</strong> untuk mengabadikan momen candid terbaik.',
+                driveNote: 'Foto otomatis masuk ke Google Drive Mempelai.',
+                guestLabel: 'Nama Anda (Tamu Undangan)',
+                guestPlaceholder: 'Contoh: Tony Stark/Besanan Avengers',
+                openCamQuota: (rem) => `Buka Kamera (Sisa ${rem} Foto)`,
+                quotaExhaustedBtn: 'Kuota Habis (Lihat Hasil Foto)',
+                viewRoll: (used) => `Lihat Rol Film Saya (${used}/23)`,
+                fallbackTitle: 'Kamera HP',
+                fallbackDesc: 'Ketuk tombol di bawah untuk memotret dengan kamera HP Anda.',
+                fallbackBtn: 'Ambil Foto HP',
+                quotaTitle: 'Rol Film Habis (23/23)',
+                quotaDesc: 'Terima kasih banyak! Semua 23 jepretan terbaik Anda telah terisi dan siap dinikmati oleh kedua mempelai.',
+                quotaBtn: 'Lihat Hasil Foto Saya',
+                reviewLabel: 'Hasil Cetak Memory Lens',
+                shotOf: (n) => `Foto #${n} dari 23`,
+                confirmUpload: 'Simpan ke Google Drive Mempelai',
+                uploading: 'Mengirim ke Google Drive...',
+                retakeBtn: 'Foto Ulang (Tidak Mengurangi Kuota)',
+                galleryTitle: 'Rol Film Anda',
+                gallerySubtitle: (used) => `Terpakai <span id="gallery-count-text" class="font-bold text-charcoal">${used}</span> dari 23 kuota foto`,
+                takePhotoBtn: 'Ambil Foto',
+                driveConnected: 'Terhubung ke Google Drive Mempelai.',
+                emptyGalleryTitle: 'Belum Ada Jepretan',
+                emptyGalleryDesc: 'Mulai ambil foto candid pertama Anda untuk kedua mempelai!',
+                shareBtn: 'Share',
+                downloadBtn: 'Unduh',
+                toastEnterName: 'Silakan masukkan nama Anda terlebih dahulu.',
+                toastQuotaFull: 'Semua 23 kuota foto Anda sudah terpakai!',
+                toastSavedDrive: (n) => `Foto #${n} tersimpan di Google Drive!`,
+                toastPreparingShare: 'Menyiapkan foto untuk dibagikan...',
+                toastShareFailed: 'Gagal membagikan foto. Silakan gunakan tombol Unduh.',
+                toastCheckingName: 'Memeriksa ketersediaan nama...',
+                toastNameTaken: 'Nama telah digunakan oleh tamu di perangkat lain. Tambahkan inisial/keterangan (misal: Budi - Kantor).'
+            },
+            en: {
+                brideBtn: 'Couple',
+                weddingOf: 'Holy Matrimony of',
+                welcomeDesc: 'Be our personal photographer today! You have <strong class="text-charcoal font-semibold">23 Memory Lens shots</strong> to capture the best candid moments.',
+                driveNote: 'Photos are automatically saved to the Couple’s Google Drive.',
+                guestLabel: 'Your Name (Wedding Guest)',
+                guestPlaceholder: 'e.g. Tony Stark/Besanan Avengers',
+                openCamQuota: (rem) => `Open Camera (${rem} Shots Left)`,
+                quotaExhaustedBtn: 'Roll Full (View My Photos)',
+                viewRoll: (used) => `View My Film Roll (${used}/23)`,
+                fallbackTitle: 'Phone Camera',
+                fallbackDesc: 'Tap the button below to take a photo with your phone camera.',
+                fallbackBtn: 'Take Photo',
+                quotaTitle: 'Film Roll Full (23/23)',
+                quotaDesc: 'Thank you so much! All 23 of your best shots have been captured and saved for the couple.',
+                quotaBtn: 'View My Photos',
+                reviewLabel: 'Memory Lens Print Preview',
+                shotOf: (n) => `Photo #${n} of 23`,
+                confirmUpload: 'Save to Couple’s Google Drive',
+                uploading: 'Uploading to Google Drive...',
+                retakeBtn: 'Retake Photo (Does Not Use Quota)',
+                galleryTitle: 'Your Film Roll',
+                gallerySubtitle: (used) => `Used <span id="gallery-count-text" class="font-bold text-charcoal">${used}</span> of 23 photo shots`,
+                takePhotoBtn: 'Take Photo',
+                driveConnected: 'Connected to Couple’s Google Drive.',
+                emptyGalleryTitle: 'No Shots Yet',
+                emptyGalleryDesc: 'Start capturing your first candid photo for the happy couple!',
+                shareBtn: 'Share',
+                downloadBtn: 'Save',
+                toastEnterName: 'Please enter your name first.',
+                toastQuotaFull: 'All 23 of your photo shots have been used!',
+                toastSavedDrive: (n) => `Photo #${n} saved to Google Drive!`,
+                toastPreparingShare: 'Preparing photo to share...',
+                toastShareFailed: 'Unable to share photo directly. Please use the Save button.',
+                toastCheckingName: 'Checking name availability...',
+                toastNameTaken: 'This name is already used on another device. Please add an initial or note (e.g. John - College).'
+            }
+        };
+
+        /**
+         * ============================================================================
+         * 2. SECURITY CRYPTOGRAPHY & DEVICE FINGERPRINTING
          * ============================================================================
          */
         const PASSWORD_SALT = 'WEDDING_INSTAX_SALT_2026::';
         const APP_SECRET_KEY = 'WEDDING_INSTAX_2026_SECURE';
-        // Salted XOR cipher bytes for initial default password (no plaintext stored in HTML)
         const DEFAULT_PWD_CIPHER = [7, 32, 42, 35, 40, 32, 51, 54, 39, 124, 99, 102, 119, 121];
 
         function verifyDefaultCipher(plain) {
@@ -863,13 +1024,14 @@ function jsonResponse(obj) {
 
         /**
          * ============================================================================
-         * 2. APPLICATION STATE & STORAGE KEYS
+         * 3. APPLICATION STATE & STORAGE KEYS
          * ============================================================================
          */
-        const MAX_PHOTOS = 10;
+        const MAX_PHOTOS = 23;
         const DEFAULT_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbwOKk3tuLLxAiYGXlGUSqAl-aRC8MR1L1HPeIauKnh8xIzoief1tM3eEH_JNoZOLs9P-w/exec';
 
         const STORAGE_KEYS = {
+            LANG: 'wedding_cam_lang_v2',
             GUEST_NAME: 'wedding_cam_guest_name_v2',
             PHOTOS: 'wedding_cam_photos_v2',
             SETTINGS: 'wedding_cam_settings_v2',
@@ -884,6 +1046,7 @@ function jsonResponse(obj) {
         };
 
         let state = {
+            lang: 'id',
             guestName: '',
             photos: [],
             drivePhotos: [],
@@ -895,8 +1058,9 @@ function jsonResponse(obj) {
             autoSyncTimer: null,
             isSyncingDrive: false,
             pendingDataUrl: null,
+            activeLightboxItem: null,
             settings: {
-                coupleNames: 'Raka & Nadya',
+                coupleNames: 'Kevin & Lala',
                 weddingDate: 'Sabtu, 13 Desember 2026',
                 customPasswordHash: '',
                 webhookUrl: DEFAULT_WEBHOOK_URL
@@ -905,11 +1069,67 @@ function jsonResponse(obj) {
 
         /**
          * ============================================================================
-         * 3. INITIALIZATION & AUTO-SYNC LIFECYCLE
+         * 4. INITIALIZATION, LANGUAGE SWITCHER & AUTO-SYNC LIFECYCLE
          * ============================================================================
          */
+        function setLanguage(langCode) {
+            state.lang = langCode === 'en' ? 'en' : 'id';
+            localStorage.setItem(STORAGE_KEYS.LANG, state.lang);
+
+            const t = I18N[state.lang];
+            const btnId = document.getElementById('lang-btn-id');
+            const btnEn = document.getElementById('lang-btn-en');
+
+            if (btnId && btnEn) {
+                if (state.lang === 'id') {
+                    btnId.className = 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-charcoal text-cream transition cursor-pointer';
+                    btnEn.className = 'px-2.5 py-1 rounded-full text-[11px] font-bold text-stone-600 hover:text-charcoal transition cursor-pointer';
+                } else {
+                    btnEn.className = 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-charcoal text-cream transition cursor-pointer';
+                    btnId.className = 'px-2.5 py-1 rounded-full text-[11px] font-bold text-stone-600 hover:text-charcoal transition cursor-pointer';
+                }
+            }
+
+            const setHtml = (id, html) => { const el = document.getElementById(id); if (el) el.innerHTML = html; };
+            const setText = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+
+            setText('txt-bride-btn', t.brideBtn);
+            setText('txt-wedding-of', t.weddingOf);
+            setHtml('txt-welcome-desc', t.welcomeDesc);
+            setText('txt-drive-note', t.driveNote);
+            setText('txt-guest-label', t.guestLabel);
+
+            const guestInput = document.getElementById('guest-name-input');
+            if (guestInput) guestInput.placeholder = t.guestPlaceholder;
+
+            setText('txt-fallback-title', t.fallbackTitle);
+            setText('txt-fallback-desc', t.fallbackDesc);
+            setText('txt-fallback-btn', t.fallbackBtn);
+            setText('txt-quota-title', t.quotaTitle);
+            setText('txt-quota-desc', t.quotaDesc);
+            setText('txt-quota-btn', t.quotaBtn);
+            setText('txt-review-label', t.reviewLabel);
+            setText('txt-confirm-upload', t.confirmUpload);
+            setText('txt-retake-btn', t.retakeBtn);
+            setText('txt-gallery-title', t.galleryTitle);
+            setText('txt-take-photo-btn', t.takePhotoBtn);
+            setText('drive-banner-msg', t.driveConnected);
+            setText('txt-lightbox-share', t.shareBtn);
+            setText('txt-lightbox-download', t.downloadBtn);
+
+            updateQuotaUI();
+            if (!document.getElementById('screen-gallery').classList.contains('hidden')) {
+                renderGuestGallery();
+            }
+        }
+
         function initApp() {
             try {
+                const savedLang = localStorage.getItem(STORAGE_KEYS.LANG);
+                if (savedLang === 'en' || savedLang === 'id') {
+                    state.lang = savedLang;
+                }
+
                 const savedSettings = localStorage.getItem(STORAGE_KEYS.SETTINGS);
                 if (savedSettings) {
                     const parsed = JSON.parse(savedSettings);
@@ -934,7 +1154,7 @@ function jsonResponse(obj) {
                 document.getElementById('display-wedding-date').textContent = state.settings.weddingDate;
                 document.getElementById('guest-name-input').value = state.guestName;
 
-                updateQuotaUI();
+                setLanguage(state.lang);
                 updateDateStampPreview();
 
                 if (sessionStorage.getItem(SESSION_KEYS.BRIDE_UNLOCKED) === 'true') {
@@ -952,20 +1172,21 @@ function jsonResponse(obj) {
         }
 
         function updateQuotaUI() {
+            const t = I18N[state.lang];
             const used = state.photos.length;
             const remaining = Math.max(0, MAX_PHOTOS - used);
 
             const startBtnText = document.getElementById('start-btn-text');
             if (startBtnText) {
                 startBtnText.textContent = remaining > 0
-                    ? `Buka Kamera (Sisa ${remaining} Foto)`
-                    : 'Kuota Habis (Lihat Hasil Foto)';
+                    ? t.openCamQuota(remaining)
+                    : t.quotaExhaustedBtn;
             }
 
             const welcomeGalleryBtn = document.getElementById('welcome-gallery-btn');
-            const welcomePhotoCount = document.getElementById('welcome-photo-count');
-            if (welcomeGalleryBtn && welcomePhotoCount) {
-                welcomePhotoCount.textContent = used;
+            const viewRollEl = document.getElementById('txt-view-roll');
+            if (welcomeGalleryBtn && viewRollEl) {
+                viewRollEl.textContent = t.viewRoll(used);
                 if (used > 0) {
                     welcomeGalleryBtn.classList.remove('hidden');
                 } else {
@@ -983,9 +1204,9 @@ function jsonResponse(obj) {
                 badgeCount.textContent = used;
             }
 
-            const galleryCountText = document.getElementById('gallery-count-text');
-            if (galleryCountText) {
-                galleryCountText.textContent = used;
+            const gallerySubtitle = document.getElementById('txt-gallery-subtitle');
+            if (gallerySubtitle) {
+                gallerySubtitle.innerHTML = t.gallerySubtitle(used);
             }
 
             const lastThumbPreview = document.getElementById('last-thumb-preview');
@@ -1060,64 +1281,78 @@ function jsonResponse(obj) {
          * 5. INLINE CANVAS CAMERA ENGINE & PIXEL-LEVEL FILM FILTER GRADING
          * ============================================================================
          */
+        function normalizeGuestKey(name) {
+            return String(name || '').trim().toLowerCase().replace(/\s+/g, ' ');
+        }
+
+        async function verifyGuestNameOwnership(rawName) {
+            const normName = normalizeGuestKey(rawName);
+            const deviceId = getOrCreateDeviceId();
+            const webhookUrl = state.settings.webhookUrl || DEFAULT_WEBHOOK_URL;
+
+            // Cek cepat terhadap cache lokal/Drive yang sudah dimuat jika nama sama dengan tamu lain
+            // tetapi berbeda dari nama yang pernah didaftarkan oleh perangkat ini sendiri
+            const ownedName = normalizeGuestKey(localStorage.getItem('wedding_cam_owned_name') || '');
+            if (ownedName && ownedName === normName) {
+                return true;
+            }
+
+            if (!webhookUrl) return true;
+
+            try {
+                const checkUrl = `${webhookUrl}?action=check_name&guestName=${encodeURIComponent(rawName.trim())}&deviceId=${encodeURIComponent(deviceId)}&t=${Date.now()}`;
+                const res = await fetch(checkUrl);
+                const data = await res.json();
+                if (data && data.status === 'name_taken') {
+                    return false;
+                }
+            } catch (err) {
+                console.warn('Name availability check fallback:', err);
+            }
+
+            localStorage.setItem('wedding_cam_owned_name', normName);
+            return true;
+        }
+
         async function startCameraExperience() {
+            const t = I18N[state.lang];
             const inputEl = document.getElementById('guest-name-input');
+            const startBtn = document.getElementById('btn-start-camera');
             const rawName = (inputEl ? inputEl.value : state.guestName).trim();
 
             if (!rawName) {
-                showToast('Silakan masukkan nama Anda terlebih dahulu.', 'warning');
+                showToast(t.toastEnterName, 'warning');
                 if (inputEl) inputEl.focus();
                 return;
             }
 
-            state.guestName = rawName;
-            localStorage.setItem(STORAGE_KEYS.GUEST_NAME, rawName);
-            document.getElementById('hud-guest-name').textContent = rawName;
-
-            if (state.photos.length >= MAX_PHOTOS) {
-                switchScreen('gallery');
-                showToast('Semua 10 kuota foto Anda sudah terpakai!', 'info');
-                return;
-            }
-
-            switchScreen('camera');
-            await initCameraStream();
-        }
-
-        async function initCameraStream() {
-            stopCameraStream();
-
-            const video = document.getElementById('camera-video');
-            const fallback = document.getElementById('camera-fallback');
-            fallback.classList.add('hidden');
-
-            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-                fallback.classList.remove('hidden');
-                return;
-            }
+            if (startBtn) startBtn.disabled = true;
 
             try {
-                const constraints = {
-                    audio: false,
-                    video: {
-                        facingMode: { ideal: state.facingMode },
-                        width: { ideal: 1280 },
-                        height: { ideal: 960 }
+                const isAllowed = await verifyGuestNameOwnership(rawName);
+                if (!isAllowed) {
+                    showToast(t.toastNameTaken, 'error');
+                    if (inputEl) {
+                        inputEl.focus();
+                        inputEl.select();
                     }
-                };
+                    return;
+                }
 
-                const stream = await navigator.mediaDevices.getUserMedia(constraints);
-                state.stream = stream;
-                video.srcObject = stream;
-                video.setAttribute('playsinline', 'true');
-                video.setAttribute('webkit-playsinline', 'true');
-                video.muted = true;
+                state.guestName = rawName;
+                localStorage.setItem(STORAGE_KEYS.GUEST_NAME, rawName);
+                document.getElementById('hud-guest-name').textContent = rawName;
 
-                await video.play();
-                startViewfinderCanvasLoop();
-            } catch (err) {
-                console.warn('Camera stream unavailable, showing native picker fallback:', err);
-                fallback.classList.remove('hidden');
+                if (state.photos.length >= MAX_PHOTOS) {
+                    switchScreen('gallery');
+                    showToast(t.toastQuotaFull, 'info');
+                    return;
+                }
+
+                switchScreen('camera');
+                await initCameraStream();
+            } finally {
+                if (startBtn) startBtn.disabled = false;
             }
         }
 
@@ -1399,39 +1634,45 @@ function jsonResponse(obj) {
             ctx.strokeRect(borderSide, borderTop, photoW, photoH);
 
             const chinTop = borderTop + photoH;
-            const chinCenterY = chinTop + (frameH - chinTop) / 2;
+            const chinHeight = frameH - chinTop;
+            const chinCenterY = chinTop + chinHeight / 2;
 
+            // Left side: Holy Matrimony / of / Kevin & Lala
             ctx.save();
-            ctx.fillStyle = '#1C1917';
-            ctx.font = 'italic bold 32px "Playfair Display", Georgia, serif';
             ctx.textAlign = 'left';
             ctx.textBaseline = 'middle';
-            const guestLabel = `Oleh: ${state.guestName || 'Tamu Undangan'}`;
-            ctx.fillText(guestLabel.slice(0, 28), borderSide + 6, chinCenterY - 14);
 
             ctx.fillStyle = '#78716C';
-            ctx.font = '500 21px "Plus Jakarta Sans", sans-serif';
-            ctx.fillText(state.settings.coupleNames || 'Wedding Memory', borderSide + 6, chinCenterY + 24);
+            ctx.font = '500 18px "Plus Jakarta Sans", sans-serif';
+            ctx.fillText('Holy Matrimony', borderSide + 4, chinCenterY - 28);
+
+            ctx.fillStyle = '#A8A29E';
+            ctx.font = 'italic 16px "Playfair Display", Georgia, serif';
+            ctx.fillText('of', borderSide + 4, chinCenterY - 5);
+
+            ctx.fillStyle = '#1C1917';
+            ctx.font = 'italic bold 26px "Playfair Display", Georgia, serif';
+            const coupleText = (state.settings.coupleNames || 'Kevin & Lala').slice(0, 24);
+            ctx.fillText(coupleText, borderSide + 4, chinCenterY + 23);
             ctx.restore();
 
+            // Right side: By : [nama tamu]
             ctx.save();
-            ctx.fillStyle = '#A8A29E';
-            ctx.font = 'bold 20px "Courier Prime", monospace';
+            ctx.fillStyle = '#1C1917';
+            ctx.font = 'italic bold 22px "Playfair Display", Georgia, serif';
             ctx.textAlign = 'right';
             ctx.textBaseline = 'middle';
-            ctx.fillText('LENSA KENANGAN', frameW - borderSide - 6, chinCenterY - 14);
-
-            ctx.fillStyle = '#C59B27';
-            ctx.font = 'bold 19px "Courier Prime", monospace';
-            ctx.fillText((state.currentFilter || 'FILM').toUpperCase(), frameW - borderSide - 6, chinCenterY + 24);
+            const byGuestText = `By : ${state.guestName || 'Tamu Undangan'}`;
+            ctx.fillText(byGuestText.slice(0, 26), frameW - borderSide - 4, chinCenterY);
             ctx.restore();
 
             return outCanvas.toDataURL('image/jpeg', 0.88);
         }
 
         function capturePhoto() {
+            const t = I18N[state.lang];
             if (state.photos.length >= MAX_PHOTOS) {
-                showToast('Kuota 10 foto sudah penuh!', 'warning');
+                showToast(t.toastQuotaFull, 'warning');
                 return;
             }
 
@@ -1498,8 +1739,9 @@ function jsonResponse(obj) {
         }
 
         function openReviewScreen() {
+            const t = I18N[state.lang];
             const nextShot = state.photos.length + 1;
-            document.getElementById('review-shot-number').textContent = `Foto #${nextShot} dari ${MAX_PHOTOS}`;
+            document.getElementById('review-shot-number').textContent = t.shotOf(nextShot);
             document.getElementById('review-image').src = state.pendingDataUrl;
             switchScreen('review');
         }
@@ -1510,9 +1752,10 @@ function jsonResponse(obj) {
         }
 
         async function confirmAndUploadPhoto() {
+            const t = I18N[state.lang];
             if (!state.pendingDataUrl) return;
             if (state.photos.length >= MAX_PHOTOS) {
-                showToast('Kuota 10 foto sudah penuh!', 'warning');
+                showToast(t.toastQuotaFull, 'warning');
                 switchScreen('gallery');
                 return;
             }
@@ -1520,11 +1763,11 @@ function jsonResponse(obj) {
             const btn = document.getElementById('btn-confirm-upload');
             const originalHtml = btn.innerHTML;
             btn.disabled = true;
-            btn.innerHTML = '<span>Mengirim ke Google Drive...</span>';
+            btn.innerHTML = `<span>${t.uploading}</span>`;
 
-            const safeGuest = state.guestName.replace(/[^a-zA-Z0-9\s]/g, '').trim().replace(/\s+/g, '-') || 'Tamu';
+            const safeGuest = state.guestName.replace(/[^a-zA-Z0-9\s]/g, '').trim().replace(/\s+/g, '-') || 'Guest';
             const shotIndex = state.photos.length + 1;
-            const filename = `Kenangan_${safeGuest}_Shot${shotIndex}_${Date.now()}.jpg`;
+            const filename = `MemoryLens_${safeGuest}_Shot${shotIndex}_${Date.now()}.jpg`;
             const base64Data = state.pendingDataUrl.split(',')[1];
 
             const photoRecord = {
@@ -1569,7 +1812,7 @@ function jsonResponse(obj) {
             btn.innerHTML = originalHtml;
 
             updateQuotaUI();
-            showToast(`Foto #${shotIndex} tersimpan di Google Drive!`, 'success');
+            showToast(t.toastSavedDrive(shotIndex), 'success');
 
             if (state.photos.length >= MAX_PHOTOS) {
                 switchScreen('gallery');
@@ -1579,51 +1822,99 @@ function jsonResponse(obj) {
         }
 
         function renderGuestGallery() {
+            const t = I18N[state.lang];
             const grid = document.getElementById('gallery-grid');
             if (!grid) return;
 
             if (state.photos.length === 0) {
                 grid.innerHTML = `
                     <div class="col-span-2 text-center py-12 px-4">
-                        <p class="font-serif text-lg font-bold text-stone-700 mb-1">Belum Ada Jepretan</p>
-                        <p class="text-xs text-stone-500">Mulai ambil foto candid pertama Anda untuk kedua mempelai!</p>
+                        <p class="font-serif text-lg font-bold text-stone-700 mb-1">${t.emptyGalleryTitle}</p>
+                        <p class="text-xs text-stone-500">${t.emptyGalleryDesc}</p>
                     </div>
                 `;
                 return;
             }
 
-            grid.innerHTML = state.photos.map((photo, idx) => `
-                <div onclick='openLightbox(${JSON.stringify({
+            grid.innerHTML = state.photos.map((photo, idx) => {
+                const payloadAttr = JSON.stringify({
                     src: photo.dataUrl,
                     guest: photo.guestName,
-                    meta: `FOTO #${idx + 1} · ${(photo.filter || 'FILM').toUpperCase()}`
-                }).replace(/'/g, "&#39;")})' class="rounded-xl kenangan-shadow overflow-hidden bg-[#FDFBF7] cursor-pointer active:scale-95 transition relative">
-                    <img src="${photo.dataUrl}" alt="Foto ${idx + 1}" class="w-full h-auto block">
-                    <span class="absolute top-2 right-2 px-1.5 py-0.5 rounded bg-black/65 text-emerald-300 text-[9px] font-bold backdrop-blur-sm">Drive ✓</span>
+                    filename: photo.filename || `MemoryLens_Shot${idx + 1}.jpg`,
+                    meta: `SHOT #${idx + 1} · ${(photo.filter || 'FILM').toUpperCase()}`
+                }).replace(/'/g, "&#39;");
+
+                return `
+                <div class="rounded-xl kenangan-shadow overflow-hidden bg-[#FDFBF7] relative flex flex-col">
+                    <div onclick='openLightbox(${payloadAttr})' class="cursor-pointer active:scale-[0.98] transition relative">
+                        <img src="${photo.dataUrl}" alt="Foto ${idx + 1}" class="w-full h-auto block">
+                        <span class="absolute top-2 right-2 px-1.5 py-0.5 rounded bg-black/65 text-emerald-300 text-[9px] font-bold backdrop-blur-sm">Drive ✓</span>
+                    </div>
+                    <div class="px-2.5 py-2 bg-[#FDFBF7] border-t border-stone-200/70 flex items-center justify-between gap-1.5">
+                        <span class="font-mono text-[10px] font-bold text-stone-500">#${String(idx + 1).padStart(2, '0')}</span>
+                        <button type="button" onclick='sharePhotoFile(${payloadAttr})' class="px-2.5 py-1 rounded-lg bg-charcoal hover:bg-stone-800 text-cream text-[11px] font-semibold flex items-center gap-1 cursor-pointer active:scale-95 transition">
+                            <svg class="w-3 h-3 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"></path>
+                            </svg>
+                            <span>${t.shareBtn}</span>
+                        </button>
+                    </div>
                 </div>
-            `).join('');
+            `;
+            }).join('');
         }
 
         /**
          * ============================================================================
-         * 7. BRIDE PANEL (PASSWORD SECURITY, GROUPED GUEST PREVIEW & AUTO-UPDATE)
+         * 7. BRIDE / GROOM PANEL: AUTHENTICATION, AUTO-SYNC & GROUPED PREVIEW
          * ============================================================================
          */
+        function togglePasswordVisibility(inputId) {
+            const input = document.getElementById(inputId);
+            if (!input) return;
+            input.type = input.type === 'password' ? 'text' : 'password';
+        }
+
+        function updateLockoutUI() {
+            const lockoutUntil = parseInt(localStorage.getItem(STORAGE_KEYS.LOCKOUT_UNTIL) || '0', 10);
+            const msgEl = document.getElementById('bride-lockout-msg');
+            const btnEl = document.getElementById('btn-verify-password');
+            const now = Date.now();
+
+            if (lockoutUntil > now) {
+                const secs = Math.ceil((lockoutUntil - now) / 1000);
+                if (msgEl) {
+                    msgEl.textContent = `Terlalu banyak percobaan salah. Coba lagi dalam ${secs} detik.`;
+                    msgEl.classList.remove('hidden');
+                }
+                if (btnEl) btnEl.disabled = true;
+                return true;
+            } else {
+                if (msgEl) msgEl.classList.add('hidden');
+                if (btnEl) btnEl.disabled = false;
+                return false;
+            }
+        }
+
         function openBrideModal() {
             const modal = document.getElementById('modal-bride');
+            if (!modal) return;
             modal.classList.remove('hidden');
 
-            if (sessionStorage.getItem(SESSION_KEYS.BRIDE_UNLOCKED) === 'true') {
+            const isUnlocked = sessionStorage.getItem(SESSION_KEYS.BRIDE_UNLOCKED) === 'true';
+            if (isUnlocked) {
                 showUnlockedBridePanel();
             } else {
                 document.getElementById('bride-pin-section').classList.remove('hidden');
                 document.getElementById('bride-settings-content').classList.add('hidden');
-                checkLockoutStatus();
+                document.getElementById('bride-password-input').value = '';
+                updateLockoutUI();
             }
         }
 
         function closeBrideModal() {
-            document.getElementById('modal-bride').classList.add('hidden');
+            const modal = document.getElementById('modal-bride');
+            if (modal) modal.classList.add('hidden');
             if (state.autoSyncTimer) {
                 clearInterval(state.autoSyncTimer);
                 state.autoSyncTimer = null;
@@ -1633,49 +1924,15 @@ function jsonResponse(obj) {
         function lockBridePanel() {
             sessionStorage.removeItem(SESSION_KEYS.BRIDE_UNLOCKED);
             sessionStorage.removeItem(SESSION_KEYS.ACTIVE_PASSWORD);
-            if (state.autoSyncTimer) {
-                clearInterval(state.autoSyncTimer);
-                state.autoSyncTimer = null;
-            }
-            document.getElementById('bride-settings-content').classList.add('hidden');
-            document.getElementById('bride-pin-section').classList.remove('hidden');
-            document.getElementById('bride-password-input').value = '';
-            showToast('Panel Pengantin dikunci.', 'info');
-        }
-
-        function togglePasswordVisibility(inputId) {
-            const input = document.getElementById(inputId);
-            if (!input) return;
-            input.type = input.type === 'password' ? 'text' : 'password';
-        }
-
-        function checkLockoutStatus() {
-            const lockoutUntil = parseInt(localStorage.getItem(STORAGE_KEYS.LOCKOUT_UNTIL) || '0', 10);
-            const msgEl = document.getElementById('bride-lockout-msg');
-            const btnEl = document.getElementById('btn-verify-password');
-            const now = Date.now();
-
-            if (lockoutUntil > now) {
-                const secs = Math.ceil((lockoutUntil - now) / 1000);
-                msgEl.textContent = `Terlalu banyak percobaan salah. Coba lagi dalam ${secs} detik.`;
-                msgEl.classList.remove('hidden');
-                btnEl.disabled = true;
-                btnEl.classList.add('opacity-50');
-                return true;
-            } else {
-                msgEl.classList.add('hidden');
-                btnEl.disabled = false;
-                btnEl.classList.remove('opacity-50');
-                return false;
-            }
+            closeBrideModal();
+            showToast('Panel Pengantin berhasil dikunci.', 'info');
         }
 
         function verifyBridePassword() {
-            if (checkLockoutStatus()) return;
+            if (updateLockoutUI()) return;
 
             const inputEl = document.getElementById('bride-password-input');
-            const entered = inputEl.value;
-
+            const entered = (inputEl ? inputEl.value : '').trim();
             if (!entered) {
                 showToast('Masukkan password terlebih dahulu.', 'warning');
                 return;
@@ -1683,71 +1940,69 @@ function jsonResponse(obj) {
 
             let isValid = false;
             if (state.settings.customPasswordHash) {
-                const enteredHash = sha256(PASSWORD_SALT + entered);
-                isValid = (enteredHash === state.settings.customPasswordHash);
+                isValid = sha256(PASSWORD_SALT + entered) === state.settings.customPasswordHash;
             } else {
                 isValid = verifyDefaultCipher(entered);
             }
 
-            if (isValid) {
-                localStorage.removeItem(STORAGE_KEYS.AUTH_ATTEMPTS);
-                localStorage.removeItem(STORAGE_KEYS.LOCKOUT_UNTIL);
-                sessionStorage.setItem(SESSION_KEYS.BRIDE_UNLOCKED, 'true');
-                sessionStorage.setItem(SESSION_KEYS.ACTIVE_PASSWORD, entered);
-                inputEl.value = '';
-                showUnlockedBridePanel();
-                showToast('Selamat datang di Panel Mempelai!', 'success');
-            } else {
+            if (!isValid) {
                 let attempts = parseInt(localStorage.getItem(STORAGE_KEYS.AUTH_ATTEMPTS) || '0', 10) + 1;
                 localStorage.setItem(STORAGE_KEYS.AUTH_ATTEMPTS, String(attempts));
 
                 if (attempts >= 5) {
                     localStorage.setItem(STORAGE_KEYS.LOCKOUT_UNTIL, String(Date.now() + 60000));
                     localStorage.setItem(STORAGE_KEYS.AUTH_ATTEMPTS, '0');
-                    checkLockoutStatus();
+                    updateLockoutUI();
                 } else {
-                    const sisa = 5 - attempts;
-                    showToast(`Password salah! Sisa percobaan: ${sisa}x`, 'error');
+                    showToast(`Password salah (${attempts}/5 percobaan).`, 'error');
                 }
-                inputEl.value = '';
-                inputEl.focus();
+                return;
             }
+
+            localStorage.removeItem(STORAGE_KEYS.AUTH_ATTEMPTS);
+            localStorage.removeItem(STORAGE_KEYS.LOCKOUT_UNTIL);
+            sessionStorage.setItem(SESSION_KEYS.BRIDE_UNLOCKED, 'true');
+            sessionStorage.setItem(SESSION_KEYS.ACTIVE_PASSWORD, entered);
+
+            showUnlockedBridePanel();
         }
 
         function showUnlockedBridePanel() {
             document.getElementById('bride-pin-section').classList.add('hidden');
             document.getElementById('bride-settings-content').classList.remove('hidden');
 
-            document.getElementById('setting-couple-names').value = state.settings.coupleNames;
-            document.getElementById('setting-wedding-date').value = state.settings.weddingDate;
-            document.getElementById('setting-webhook-url').value = state.settings.webhookUrl;
+            document.getElementById('setting-couple-names').value = state.settings.coupleNames || '';
+            document.getElementById('setting-wedding-date').value = state.settings.weddingDate || '';
+            document.getElementById('setting-webhook-url').value = state.settings.webhookUrl || DEFAULT_WEBHOOK_URL;
 
             switchBrideTab('preview');
             renderBrideGuestPreview();
+            fetchPhotosFromDrive(true);
 
-            fetchPhotosFromDrive(false);
             if (state.autoSyncTimer) clearInterval(state.autoSyncTimer);
             state.autoSyncTimer = setInterval(() => {
-                if (sessionStorage.getItem(SESSION_KEYS.BRIDE_UNLOCKED) === 'true') {
+                const modal = document.getElementById('modal-bride');
+                if (modal && !modal.classList.contains('hidden')) {
                     fetchPhotosFromDrive(true);
                 }
             }, 10000);
         }
 
         function switchBrideTab(tabName) {
-            const tabPreview = document.getElementById('bride-tab-preview');
-            const tabSettings = document.getElementById('bride-tab-settings');
+            const previewTab = document.getElementById('bride-tab-preview');
+            const settingsTab = document.getElementById('bride-tab-settings');
             const btnPreview = document.getElementById('tab-btn-preview');
             const btnSettings = document.getElementById('tab-btn-settings');
 
             if (tabName === 'preview') {
-                tabPreview.classList.remove('hidden');
-                tabSettings.classList.add('hidden');
+                previewTab.classList.remove('hidden');
+                settingsTab.classList.add('hidden');
                 btnPreview.className = 'flex-1 py-2.5 text-xs font-bold border-b-2 border-charcoal text-charcoal transition cursor-pointer';
                 btnSettings.className = 'flex-1 py-2.5 text-xs font-bold border-b-2 border-transparent text-stone-500 hover:text-charcoal transition cursor-pointer';
+                renderBrideGuestPreview();
             } else {
-                tabPreview.classList.add('hidden');
-                tabSettings.classList.remove('hidden');
+                previewTab.classList.add('hidden');
+                settingsTab.classList.remove('hidden');
                 btnSettings.className = 'flex-1 py-2.5 text-xs font-bold border-b-2 border-charcoal text-charcoal transition cursor-pointer';
                 btnPreview.className = 'flex-1 py-2.5 text-xs font-bold border-b-2 border-transparent text-stone-500 hover:text-charcoal transition cursor-pointer';
             }
@@ -1756,39 +2011,32 @@ function jsonResponse(obj) {
         async function fetchPhotosFromDrive(silent = false) {
             if (state.isSyncingDrive) return;
             const webhookUrl = state.settings.webhookUrl || DEFAULT_WEBHOOK_URL;
-            const sessionPwd = sessionStorage.getItem(SESSION_KEYS.ACTIVE_PASSWORD) || '';
-            if (!webhookUrl || !sessionPwd) return;
+            const activePwd = sessionStorage.getItem(SESSION_KEYS.ACTIVE_PASSWORD) || '';
+            if (!webhookUrl || !activePwd) return;
 
             state.isSyncingDrive = true;
             const icon = document.getElementById('sync-drive-icon');
-            const statusEl = document.getElementById('bride-sync-status');
             if (icon) icon.classList.add('animate-spin');
-            if (!silent && statusEl) {
-                statusEl.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-ping"></span><span>Menyinkronkan Drive...</span>';
-            }
 
             try {
-                const urlWithPwd = `${webhookUrl}?pwd=${encodeURIComponent(sessionPwd)}&t=${Date.now()}`;
-                const resp = await fetch(urlWithPwd);
-                const data = await resp.json();
+                const url = `${webhookUrl}?pwd=${encodeURIComponent(activePwd)}&t=${Date.now()}`;
+                const res = await fetch(url);
+                const data = await res.json();
 
-                if (data.status === 'success' && Array.isArray(data.photos)) {
-                    data.photos.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+                if (data && data.status === 'success' && Array.isArray(data.photos)) {
                     state.drivePhotos = data.photos;
-                    localStorage.setItem(STORAGE_KEYS.DRIVE_CACHE, JSON.stringify(data.photos));
+                    localStorage.setItem(STORAGE_KEYS.DRIVE_CACHE, JSON.stringify(state.drivePhotos));
                     renderBrideGuestPreview();
-
-                    if (statusEl) {
-                        const nowTime = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-                        statusEl.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span><span>Auto-update · ${nowTime}</span>`;
+                    if (!silent) {
+                        showToast(`Sinkronisasi selesai (${data.photos.length} foto dari Drive).`, 'success');
                     }
-                } else if (data.status === 'unauthorized' && !silent) {
-                    showToast('Password server Google Drive tidak cocok.', 'warning');
+                } else if (!silent && data && data.message) {
+                    showToast(data.message, 'warning');
                 }
             } catch (err) {
-                console.warn('Drive sync fetch error:', err);
-                if (statusEl) {
-                    statusEl.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span><span>Menampilkan cache lokal</span>';
+                console.warn('Drive sync warning:', err);
+                if (!silent) {
+                    showToast('Menampilkan foto lokal & cache terakhir.', 'info');
                 }
             } finally {
                 state.isSyncingDrive = false;
@@ -1798,80 +2046,121 @@ function jsonResponse(obj) {
 
         function renderBrideGuestPreview() {
             const container = document.getElementById('bride-grouped-list');
-            const searchInput = document.getElementById('bride-guest-search');
-            const query = (searchInput ? searchInput.value : '').trim().toLowerCase();
+            if (!container) return;
+
+            const searchQuery = (document.getElementById('bride-guest-search')?.value || '').trim().toLowerCase();
+
+            // Merge Drive photos with local photos seamlessly (prioritize local base64 if available for instant crisp preview)
+            const localByFilename = new Map();
+            state.photos.forEach(p => {
+                if (p.filename) localByFilename.set(p.filename, p);
+            });
 
             const mergedMap = new Map();
             state.drivePhotos.forEach(p => {
+                const localMatch = p.filename ? localByFilename.get(p.filename) : null;
+                const drivePrimarySrc = p.id
+                    ? `https://lh3.googleusercontent.com/d/${p.id}=w800`
+                    : p.imageUrl;
+                const driveFallbackSrc = p.id
+                    ? `https://drive.google.com/thumbnail?id=${p.id}&sz=w800`
+                    : '';
+
                 mergedMap.set(p.filename || p.id, {
                     id: p.id,
                     filename: p.filename,
                     guestName: p.guestName || 'Tamu Undangan',
-                    timestamp: p.timestamp,
-                    src: p.imageUrl
+                    timestamp: p.timestamp || '',
+                    src: localMatch ? localMatch.dataUrl : drivePrimarySrc,
+                    fallbackSrc: driveFallbackSrc,
+                    meta: 'GOOGLE DRIVE'
                 });
             });
+
             state.photos.forEach(p => {
-                if (!mergedMap.has(p.filename)) {
-                    mergedMap.set(p.filename, {
+                const key = p.filename || p.id;
+                if (!mergedMap.has(key)) {
+                    mergedMap.set(key, {
                         id: p.id,
                         filename: p.filename,
                         guestName: p.guestName || 'Tamu Undangan',
-                        timestamp: p.timestamp,
-                        src: p.dataUrl
+                        timestamp: p.timestamp || '',
+                        src: p.dataUrl,
+                        fallbackSrc: '',
+                        meta: (p.filter || 'FILM').toUpperCase()
                     });
                 }
             });
 
-            const allPhotos = Array.from(mergedMap.values());
+            const allPhotos = Array.from(mergedMap.values()).sort((a, b) =>
+                (b.timestamp || '').localeCompare(a.timestamp || '')
+            );
 
-            const grouped = {};
+            // Group by normalized guestName while preserving display casing
+            const groups = {};
             allPhotos.forEach(photo => {
-                const name = (photo.guestName || 'Tamu Undangan').trim();
-                if (query && !name.toLowerCase().includes(query)) return;
-                if (!grouped[name]) grouped[name] = [];
-                grouped[name].push(photo);
+                const displayGuest = (photo.guestName || 'Tamu Undangan').trim();
+                const groupKey = normalizeGuestKey(displayGuest);
+                if (searchQuery && !groupKey.includes(searchQuery)) return;
+                if (!groups[groupKey]) {
+                    groups[groupKey] = {
+                        displayName: displayGuest,
+                        items: []
+                    };
+                }
+                groups[groupKey].items.push(photo);
             });
 
-            const guestNames = Object.keys(grouped);
-            document.getElementById('bride-total-guests').textContent = guestNames.length;
+            const groupKeys = Object.keys(groups);
+            document.getElementById('bride-total-guests').textContent = groupKeys.length;
             document.getElementById('bride-total-photos').textContent = allPhotos.length;
 
-            if (guestNames.length === 0) {
+            if (groupKeys.length === 0) {
                 container.innerHTML = `
-                    <div class="bg-white rounded-2xl border border-stone-200 p-8 text-center">
-                        <p class="font-serif text-base font-bold text-charcoal mb-1">Belum Ada Foto Tamu</p>
-                        <p class="text-xs text-stone-500 leading-relaxed">
-                            Foto yang dijepret tamu undangan akan otomatis muncul di sini dan dikelompokkan berdasarkan nama masing-masing tamu.
-                        </p>
+                    <div class="text-center py-10 px-4 bg-white rounded-2xl border border-stone-200">
+                        <p class="font-serif text-base font-bold text-stone-700 mb-1">Belum Ada Foto Tamu</p>
+                        <p class="text-xs text-stone-500">Foto yang diambil oleh tamu undangan akan otomatis muncul dan dikelompokkan berdasarkan nama di sini.</p>
                     </div>
                 `;
                 return;
             }
 
-            container.innerHTML = guestNames.map(guest => {
-                const photos = grouped[guest];
-                const cardsHtml = photos.map((p, i) => `
-                    <div onclick='openLightbox(${JSON.stringify({
+            container.innerHTML = groupKeys.map(key => {
+                const group = groups[key];
+                const guest = group.displayName;
+                const photos = group.items;
+
+                const cardsHtml = photos.map((p, idx) => {
+                    const payloadAttr = JSON.stringify({
                         src: p.src,
+                        fallbackSrc: p.fallbackSrc || '',
                         guest: guest,
-                        meta: `FOTO #${i + 1}`
-                    }).replace(/'/g, "&#39;")})' class="rounded-lg shadow-sm border border-stone-200 overflow-hidden bg-[#FDFBF7] cursor-pointer active:scale-95 transition">
-                        <img src="${p.src}" alt="${guest}" loading="lazy" class="w-full h-auto block">
-                    </div>
-                `).join('');
+                        filename: p.filename || `MemoryLens_${guest}_${idx + 1}.jpg`,
+                        meta: p.meta || 'MEMORY LENS'
+                    }).replace(/'/g, "&#39;");
+
+                    const fallbackAttr = p.fallbackSrc
+                        ? `onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='${p.fallbackSrc}';}"`
+                        : '';
+
+                    return `
+                        <div onclick='openLightbox(${payloadAttr})' class="rounded-lg overflow-hidden bg-stone-100 border border-stone-200 cursor-pointer active:scale-95 transition aspect-[3/4] relative">
+                            <img src="${p.src}" ${fallbackAttr} alt="${guest}" loading="lazy" class="w-full h-full object-cover">
+                        </div>
+                    `;
+                }).join('');
 
                 return `
-                    <div class="bg-white rounded-2xl border border-stone-200 p-4 shadow-sm">
-                        <div class="flex items-center justify-between mb-3 pb-2 border-b border-stone-100">
-                            <div class="flex items-center gap-2">
-                                <div class="w-7 h-7 rounded-full bg-goldLight text-charcoal font-serif font-bold text-xs flex items-center justify-center">
+                    <div class="bg-white p-4 rounded-2xl border border-stone-200 shadow-sm space-y-3">
+                        <div class="flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-2 min-w-0">
+                                <div class="w-7 h-7 rounded-full bg-goldLight text-gold font-serif font-bold text-xs flex items-center justify-center shrink-0">
                                     ${guest.charAt(0).toUpperCase()}
                                 </div>
-                                <h5 class="font-bold text-sm text-charcoal">${guest}</h5>
+                                <h4 class="font-serif font-bold text-sm text-charcoal truncate">${guest}</h4>
                             </div>
-                            <span class="px-2.5 py-0.5 rounded-full bg-sand text-[11px] font-semibold text-stone-700">
-                                ${photos.length}/10 Foto
+                            <span class="px-2.5 py-0.5 rounded-full bg-sand text-[11px] font-semibold text-stone-700 shrink-0">
+                                ${photos.length}/23 Foto
                             </span>
                         </div>
                         <div class="grid grid-cols-3 gap-2.5">
@@ -1889,9 +2178,9 @@ function jsonResponse(obj) {
             const weddingDate = document.getElementById('setting-wedding-date').value.trim();
             const webhookUrl = document.getElementById('setting-webhook-url').value.trim();
 
-            if (newPwd || confirmPwd) {
+            if (newPwd) {
                 if (newPwd.length < 6) {
-                    showToast('Password baru minimal 6 karakter.', 'warning');
+                    showToast('Password baru minimal 6 karakter.', 'error');
                     return;
                 }
                 if (newPwd !== confirmPwd) {
@@ -1934,28 +2223,86 @@ function jsonResponse(obj) {
             state.photos = [];
             localStorage.removeItem(STORAGE_KEYS.PHOTOS);
             localStorage.removeItem('wedding_instax_device_id');
+            localStorage.removeItem('wedding_cam_owned_name');
             updateQuotaUI();
             renderBrideGuestPreview();
-            showToast('Kuota foto di HP ini direset menjadi 10/10.', 'info');
+            showToast('Kuota & identitas perangkat di HP ini direset menjadi tamu baru.', 'info');
         }
 
         /**
          * ============================================================================
-         * 8. LIGHTBOX PREVIEW MODAL
+         * 8. LIGHTBOX PREVIEW & UNIVERSAL OS NATIVE PHOTO FILE SHARE
          * ============================================================================
          */
+        async function dataUrlToImageFile(srcUrl, filename) {
+            const response = await fetch(srcUrl);
+            const blob = await response.blob();
+            const mimeType = blob.type || 'image/jpeg';
+            const cleanName = (filename || 'MemoryLens_Photo.jpg').replace(/[^a-zA-Z0-9._-]/g, '_');
+            return new File([blob], cleanName, { type: mimeType });
+        }
+
+        async function sharePhotoFile(item) {
+            const t = I18N[state.lang];
+            if (!item || !item.src) return;
+
+            try {
+                const file = await dataUrlToImageFile(item.src, item.filename || 'MemoryLens_Photo.jpg');
+
+                if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                    await navigator.share({
+                        files: [file],
+                        title: `Memory Lens — ${state.settings.coupleNames}`,
+                        text: `Holy Matrimony of ${state.settings.coupleNames} · By : ${item.guest || state.guestName || 'Guest'}`
+                    });
+                    return;
+                }
+
+                // Fallback for desktop browsers that do not support Web Share Level 2 file sharing
+                const link = document.createElement('a');
+                link.href = item.src;
+                link.download = item.filename || 'MemoryLens_Photo.jpg';
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                showToast(t.toastShareFailed, 'info');
+            } catch (err) {
+                if (err && err.name === 'AbortError') return; // User closed OS share sheet
+                console.warn('Universal share error:', err);
+                showToast(t.toastShareFailed, 'warning');
+            }
+        }
+
+        function shareCurrentLightboxPhoto() {
+            if (state.activeLightboxItem) {
+                sharePhotoFile(state.activeLightboxItem);
+            }
+        }
+
         function openLightbox(item) {
+            state.activeLightboxItem = item;
             const modal = document.getElementById('modal-lightbox');
-            document.getElementById('lightbox-img').src = item.src;
+            const imgEl = document.getElementById('lightbox-img');
+            imgEl.dataset.tried = '';
+            imgEl.onerror = function () {
+                if (!imgEl.dataset.tried && item.fallbackSrc) {
+                    imgEl.dataset.tried = '1';
+                    imgEl.src = item.fallbackSrc;
+                }
+            };
+            imgEl.src = item.src;
             document.getElementById('lightbox-guest').textContent = item.guest || 'Tamu Undangan';
-            document.getElementById('lightbox-meta').textContent = item.meta || 'LENSA KENANGAN';
-            document.getElementById('lightbox-download').href = item.src;
+            document.getElementById('lightbox-meta').textContent = item.meta || 'MEMORY LENS';
+            const dlEl = document.getElementById('lightbox-download');
+            dlEl.href = item.src;
+            dlEl.download = item.filename || 'MemoryLens.jpg';
             modal.classList.remove('hidden');
         }
 
         function closeLightbox(event) {
             if (!event || event.target.id === 'modal-lightbox') {
                 document.getElementById('modal-lightbox').classList.add('hidden');
+                state.activeLightboxItem = null;
             }
         }
 
