@@ -647,6 +647,9 @@
 var APP_SECRET_KEY = "WEDDING_INSTAX_2026_SECURE";
 var FOLDER_NAME = "Foto Tamu Pernikahan";
 var MAX_PER_DEVICE = 23;
+// Waktu buka (WIB). Bisa diubah tanpa edit kode: Script Properties > OPEN_AT (contoh 2026-12-19T09:00:00+07:00)
+var OPEN_DEFAULT = "2026-12-19T09:00:00+07:00";
+function openAt_(props) { return new Date(props.getProperty("OPEN_AT") || OPEN_DEFAULT).getTime(); }
 
 function norm_(s) { return String(s || "").normalize("NFKD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim(); }
 function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
@@ -661,9 +664,10 @@ function doPost(e) {
     var d = JSON.parse(e.postData.contents);
     if (d.appKey !== APP_SECRET_KEY) return out_({ status: "unauthorized" });
     var props = PropertiesService.getScriptProperties();
-    if (d.action === "epoch") return out_({ status: "ok", epoch: props.getProperty("RESET_EPOCH") || "0" });
+    if (d.action === "epoch") return out_({ status: "ok", epoch: props.getProperty("RESET_EPOCH") || "0", now: Date.now(), openAt: openAt_(props) });
     if (d.action === "list" || d.action === "get_file" || d.action === "moderate" || d.action === "reset_all") return admin_(d, props);
 
+    if (Date.now() &lt; openAt_(props)) return out_({ status: "not_open", openAt: openAt_(props) }); // dikunci di server
     var dev = String(d.deviceId || "").replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 40);
     var key = norm_(d.guestName);
     if (!dev || !key) return out_({ status: "error", message: "Nama/perangkat kosong" });
@@ -1044,6 +1048,7 @@ function fixSharing() {
                     fetchPhotosFromDrive(true);
                 }
 
+                initGate();
                 bootPhotos();
                 applyA11y();
                 document.addEventListener('visibilitychange', () => {
@@ -1172,7 +1177,7 @@ function fixSharing() {
 
         
 
-        async function startCameraExperience() {
+        async function _startCameraExperienceImpl() {
             const t = I18N[state.lang];
             const inputEl = document.getElementById('guest-name-input');
             const startBtn = document.getElementById('btn-start-camera');
@@ -1543,6 +1548,7 @@ function fixSharing() {
         }
 
         function _capturePhotoNow() {
+            if (!guardOpen()) return;
             const t = I18N[state.lang];
             if (state.photos.length >= MAX_PHOTOS) {
                 showToast(t.toastQuotaFull, 'warning');
@@ -1578,6 +1584,7 @@ function fixSharing() {
         }
 
         function handleNativeFileSelect(event) {
+            if (!guardOpen()) return;
             const file = event.target.files && event.target.files[0];
             if (!file) return;
 
@@ -1927,6 +1934,7 @@ function fixSharing() {
 
         async function confirmAndUploadPhoto() {
             const t = I18N[state.lang];
+            if (!guardOpen()) return;
             if (!state.pendingDataUrl) return;
             if (state.photos.length >= MAX_PHOTOS) { showToast(t.toastQuotaFull, 'warning'); switchScreen('gallery'); return; }
             const btn = $('btn-confirm-upload'), html = btn.innerHTML;
@@ -2249,6 +2257,9 @@ function fixSharing() {
             try {
                 const r = await postApi({ action: 'epoch' });
                 if (r.status !== 'ok') return;
+                if (r.now) state.timeOffset = r.now - Date.now();
+                if (r.openAt) state.openAt = r.openAt;
+                tickGate();
                 if (r.epoch !== (localStorage.getItem('wedding_cam_epoch') || '0')) await wipeLocal();
                 localStorage.setItem('wedding_cam_epoch', r.epoch);
             } catch (e) { }
@@ -2289,6 +2300,43 @@ function fixSharing() {
             go.disabled = false; go.textContent = 'Hapus Semua';
         }
 
+
+        /* ---- Gerbang waktu: countdown sampai jam buka (server = sumber kebenaran) ---- */
+        state.openAt = Date.parse('2026-12-19T09:00:00+07:00');
+        state.timeOffset = 0;
+        const nowMs = () => Date.now() + state.timeOffset;
+        const isOpen = () => nowMs() >= state.openAt;
+        function guardOpen() { if (isOpen()) return true; tickGate(); return false; }
+        async function startCameraExperience() { if (!guardOpen()) return; return _startCameraExperienceImpl(); }
+        function buildGate() {
+            if ($('gate')) return;
+            const g = document.createElement('div');
+            g.id = 'gate'; g.setAttribute('role', 'region'); g.setAttribute('aria-label', 'Hitung mundur pembukaan');
+            g.className = 'fixed inset-0 z-[45] bg-cream flex flex-col items-center justify-center text-center p-8';
+            g.innerHTML = `<p class="font-mono text-[11px] tracking-widest uppercase text-stone-500 mb-3">Memory Lens</p>
+                <h1 class="font-serif text-3xl font-bold text-charcoal mb-1">${esc(state.settings.coupleNames)}</h1>
+                <p id="gate-sub" class="text-sm text-stone-600 mb-8"></p>
+                <div id="gate-clock" class="flex gap-3 font-mono"></div>
+                <p id="gate-msg" class="text-xs text-stone-500 mt-8 max-w-xs leading-relaxed"></p>
+                <button type="button" onclick="openBrideModal()" class="mt-10 text-[11px] text-stone-400 underline">Panel Pengantin</button>`;
+            document.body.appendChild(g);
+        }
+        function tickGate() {
+            if (isOpen()) { const g = $('gate'); if (g) { g.remove(); showToast(state.lang === 'id' ? 'Kamera sudah dibuka. Selamat berfoto!' : 'The camera is now open. Enjoy!', 'success'); } return; }
+            buildGate();
+            const g = $('gate'), id = state.lang === 'id';
+            g.style.cssText = 'display:flex;visibility:visible;opacity:1;pointer-events:auto';
+            const ms = Math.max(0, state.openAt - nowMs());
+            const parts = [[Math.floor(ms / 864e5), 'Hari', 'Days'], [Math.floor(ms % 864e5 / 36e5), 'Jam', 'Hours'], [Math.floor(ms % 36e5 / 6e4), 'Menit', 'Min'], [Math.floor(ms % 6e4 / 1e3), 'Detik', 'Sec']];
+            $('gate-clock').innerHTML = parts.map(p => `<div class="w-16 py-3 rounded-2xl bg-white border border-stone-200 shadow-sm"><div class="text-2xl font-bold text-charcoal">${String(p[0]).padStart(2, '0')}</div><div class="text-[10px] uppercase tracking-wider text-stone-500">${id ? p[1] : p[2]}</div></div>`).join('');
+            $('gate-sub').textContent = (id ? 'Kamera dibuka ' : 'Camera opens ') + new Date(state.openAt).toLocaleString(id ? 'id-ID' : 'en-GB', { dateStyle: 'full', timeStyle: 'short', timeZone: 'Asia/Jakarta' }) + ' WIB';
+            $('gate-msg').textContent = id ? 'Sampai jumpa di hari bahagia kami! Fitur foto akan aktif otomatis saat hitung mundur selesai.' : 'See you on our big day! Photo features unlock automatically when the countdown ends.';
+        }
+        function initGate() {
+            tickGate();
+            setInterval(tickGate, 1000);
+            new MutationObserver(() => { if (!isOpen() && !$('gate')) tickGate(); }).observe(document.body, { childList: true });
+        }
 
         /* ---- Aksesibilitas ---- */
         function applyA11y() {
