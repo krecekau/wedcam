@@ -661,7 +661,8 @@ function doPost(e) {
     var d = JSON.parse(e.postData.contents);
     if (d.appKey !== APP_SECRET_KEY) return out_({ status: "unauthorized" });
     var props = PropertiesService.getScriptProperties();
-    if (d.action === "list" || d.action === "get_file" || d.action === "moderate") return admin_(d, props);
+    if (d.action === "epoch") return out_({ status: "ok", epoch: props.getProperty("RESET_EPOCH") || "0" });
+    if (d.action === "list" || d.action === "get_file" || d.action === "moderate" || d.action === "reset_all") return admin_(d, props);
 
     var dev = String(d.deviceId || "").replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 40);
     var key = norm_(d.guestName);
@@ -696,6 +697,19 @@ function doPost(e) {
 function admin_(d, props) {
   var pwd = props.getProperty("ADMIN_PASSWORD");
   if (!pwd || String(d.pwd || "") !== pwd) return out_({ status: "unauthorized" });
+  if (d.action === "reset_all") { // Master reset (H-1): sampah-kan semua foto, reset kuota &amp; kepemilikan nama
+    var lk = LockService.getScriptLock();
+    lk.waitLock(20000);
+    try {
+      var n = 0, it2 = folder_().getFiles();
+      while (it2.hasNext()) { it2.next().setTrashed(true); n++; } // masuk Trash, bisa dipulihkan 30 hari
+      var keys = props.getKeys();
+      for (var i = 0; i &lt; keys.length; i++) if (/^(DEV_|NAME_)/.test(keys[i])) props.deleteProperty(keys[i]);
+      var ep = String(Date.now());
+      props.setProperty("RESET_EPOCH", ep);
+      return out_({ status: "success", deleted: n, epoch: ep });
+    } finally { lk.releaseLock(); }
+  }
   if (d.action === "list") {
     var it = folder_().getFiles(), list = [];
     while (it.hasNext()) {
@@ -737,6 +751,7 @@ function fixSharing() {
                             <button type="button" onclick="saveBrideSettings()" class="w-full py-3.5 rounded-xl bg-charcoal text-cream font-bold text-sm shadow cursor-pointer">
                                 Simpan Pengaturan &amp; Password
                             </button>
+                            <button type="button" onclick="openMasterReset()" class="w-full py-2.5 rounded-xl bg-rose-700 text-white font-bold text-xs">MASTER RESET: Hapus Semua Foto Tamu</button>
                             <button type="button" id="btn-reset-quota" onclick="resetGuestQuotaForTesting()" class="w-full py-2.5 rounded-xl bg-rose-50 text-rose-700 border border-rose-200 font-medium text-xs hover:bg-rose-100 transition cursor-pointer">
                                 Reset Kuota Foto di Perangkat Ini (Simulasi Tamu Baru)
                             </button>
@@ -1886,6 +1901,7 @@ function fixSharing() {
                 localStorage.removeItem(STORAGE_KEYS.PHOTOS);
                 state.photos = (await idb.all()).sort((a, b) => (a.timestamp || '').localeCompare(b.timestamp || ''));
             } catch (e) { console.warn('IDB error', e); }
+            await checkEpoch();
             updateQuotaUI();
             flushQueue();
             setInterval(flushQueue, 30000);
@@ -2220,6 +2236,59 @@ function fixSharing() {
         function setFrame(k) { state.frame = k; renderFramePicker(); refreshPrint(); }
         let capTimer;
         function onCaptionInput(v) { state.caption = v.slice(0, 40); clearTimeout(capTimer); capTimer = setTimeout(refreshPrint, 150); }
+
+        /* ---- Master reset (H-1) ---- */
+        async function wipeLocal() {
+            try { await idb.clear(); } catch (e) { }
+            state.photos = []; state.drivePhotos = []; state.guestName = '';
+            ['wedding_cam_owned_name', 'wedding_instax_device_id', STORAGE_KEYS.DRIVE_CACHE, STORAGE_KEYS.GUEST_NAME].forEach(k => localStorage.removeItem(k));
+            const gi = $('guest-name-input'); if (gi) gi.value = '';
+            updateQuotaUI(); try { renderBrideGuestPreview(); } catch (e) { }
+        }
+        async function checkEpoch() { // HP yang pernah dipakai sebelum reset otomatis dibersihkan
+            try {
+                const r = await postApi({ action: 'epoch' });
+                if (r.status !== 'ok') return;
+                if (r.epoch !== (localStorage.getItem('wedding_cam_epoch') || '0')) await wipeLocal();
+                localStorage.setItem('wedding_cam_epoch', r.epoch);
+            } catch (e) { }
+        }
+        function openMasterReset() {
+            if ($('mr-dialog')) return;
+            const d = document.createElement('div');
+            d.id = 'mr-dialog'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true');
+            d.className = 'fixed inset-0 z-[85] bg-black/80 flex items-center justify-center p-5';
+            const inp = 'w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm';
+            d.innerHTML = `<div class="w-full max-w-sm bg-white rounded-2xl p-5 space-y-3">
+                <h3 class="font-serif font-bold text-lg text-rose-700">Master Reset</h3>
+                <p class="text-xs text-stone-600 leading-relaxed">Semua foto tamu di Google Drive dipindah ke Trash (bisa dipulihkan 30 hari), kuota dan kepemilikan nama direset, dan data foto di HP yang pernah membuka aplikasi ikut terhapus saat aplikasi dibuka lagi. Gunakan hanya untuk reset H-1.</p>
+                <input id="mr-pwd" type="password" autocomplete="off" placeholder="Password admin" aria-label="Password admin" class="${inp}">
+                <input id="mr-confirm" type="text" autocomplete="off" placeholder="Ketik HAPUS SEMUA" aria-label="Konfirmasi" class="${inp}">
+                <div class="flex gap-2">
+                    <button type="button" onclick="document.getElementById('mr-dialog').remove()" class="flex-1 py-2.5 rounded-xl bg-stone-200 text-charcoal text-xs font-bold">Batal</button>
+                    <button type="button" id="mr-go" onclick="doMasterReset()" class="flex-1 py-2.5 rounded-xl bg-rose-700 text-white text-xs font-bold">Hapus Semua</button>
+                </div></div>`;
+            document.body.appendChild(d);
+            $('mr-pwd').focus();
+        }
+        async function doMasterReset() {
+            const pwd = $('mr-pwd').value, ok = $('mr-confirm').value.trim().toUpperCase() === 'HAPUS SEMUA';
+            if (!pwd) { showToast('Masukkan password admin.', 'warning'); return; }
+            if (!ok) { showToast('Ketik HAPUS SEMUA untuk konfirmasi.', 'warning'); return; }
+            const go = $('mr-go'); go.disabled = true; go.textContent = 'Menghapus...';
+            try {
+                const r = await postApi({ action: 'reset_all', pwd });
+                if (r.status === 'success') {
+                    await wipeLocal(); localStorage.setItem('wedding_cam_epoch', r.epoch);
+                    $('mr-dialog').remove();
+                    showToast(`Reset selesai: ${r.deleted} foto dipindah ke Trash.`, 'success');
+                    return;
+                }
+                showToast(r.status === 'unauthorized' ? 'Password admin salah.' : (r.message || 'Reset gagal.'), 'error');
+            } catch (e) { showToast('Gagal terhubung / proses terlalu lama. Cek Drive lalu coba lagi.', 'error'); }
+            go.disabled = false; go.textContent = 'Hapus Semua';
+        }
+
 
         /* ---- Aksesibilitas ---- */
         function applyA11y() {
