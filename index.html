@@ -81,8 +81,10 @@
             box-shadow: 0 12px 28px -6px rgba(28, 25, 23, 0.16), 0 4px 10px -2px rgba(28, 25, 23, 0.08);
         }
 
-        /* Keep raw video stream strictly inline & invisible so iOS Safari never launches native fullscreen player */
+        /* Lock video element strictly inside the 3:4 viewfinder box so intrinsic stream dimensions never stretch the layout */
         video#camera-video {
+            position: absolute;
+            inset: 0;
             width: 100%;
             height: 100%;
             object-fit: cover;
@@ -203,9 +205,9 @@
         <!-- =========================================================
              SCREEN 2: MEMORY LENS CAMERA VIEWFINDER
         ========================================================== -->
-        <section id="screen-camera" class="hidden flex-1 flex flex-col justify-between bg-stone-950 text-white min-h-[100dvh]">
+        <section id="screen-camera" class="hidden flex-1 flex flex-col justify-between bg-stone-950 text-white h-[100dvh] max-h-[100dvh] overflow-hidden">
             <!-- Top Camera HUD Bar -->
-            <div class="px-4 py-3 flex items-center justify-between bg-stone-950 border-b border-stone-900">
+            <div class="px-4 py-2.5 flex items-center justify-between bg-stone-950 border-b border-stone-900 shrink-0">
                 <button type="button" onclick="switchScreen('welcome')" class="p-2 rounded-full bg-stone-900 text-stone-300 hover:text-white transition cursor-pointer" title="Kembali">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
@@ -219,9 +221,6 @@
 
                 <!-- Date Stamp Toggle & LED Counter -->
                 <div class="flex items-center gap-2">
-                    <button type="button" id="btn-toggle-date" onclick="toggleDateStamp()" class="px-2.5 py-1 rounded-lg bg-stone-900 border border-amber-500/40 text-amber-400 font-mono text-[10px] font-bold tracking-wider cursor-pointer" title="Stempel Tanggal">
-                        DATE ON
-                    </button>
                     <div class="px-2.5 py-1 rounded-lg bg-black border border-stone-800 flex items-center gap-1.5" title="Sisa Jepretan">
                         <span class="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse"></span>
                         <span id="led-counter" class="font-mono text-sm font-bold text-amber-400 tracking-widest">23</span>
@@ -230,10 +229,10 @@
             </div>
 
             <!-- Center Viewfinder Area (Memory Lens 3:4 Frame) -->
-            <div class="relative flex-1 min-h-0 bg-stone-950 px-4 py-3 flex flex-col items-center justify-center overflow-hidden">
+            <div class="relative flex-1 min-h-0 bg-stone-950 px-4 py-2 flex flex-col items-center justify-center overflow-hidden">
 
                 <!-- Memory Lens White Card Frame -->
-                <div class="w-[72vw] max-w-[275px] bg-[#FDFBF7] p-2.5 pb-7 rounded-xl shadow-[0_20px_50px_rgba(0,0,0,0.8)] border border-stone-200/90 flex flex-col items-center relative">
+                <div class="w-[min(68vw,35dvh,270px)] bg-[#FDFBF7] p-2.5 pb-6 rounded-xl shadow-[0_20px_50px_rgba(0,0,0,0.8)] border border-stone-200/90 flex flex-col items-center relative shrink-0">
                     
                     <!-- Memory Lens 3:4 Photo Window -->
                     <div id="viewfinder-stage" class="relative w-full aspect-[3/4] bg-stone-900 rounded-md overflow-hidden shadow-inner">
@@ -268,10 +267,6 @@
                             </div>
                             <div class="flex justify-between items-end">
                                 <div class="w-3.5 h-3.5 border-b-2 border-l-2 border-white/75 rounded-bl-sm"></div>
-                                <!-- Live Date Stamp Preview -->
-                                <span id="preview-datestamp" class="font-mono text-[10px] text-amber-400 tracking-widest drop-shadow">
-                                    '26 12 13
-                                </span>
                                 <div class="w-3.5 h-3.5 border-b-2 border-r-2 border-white/75 rounded-br-sm"></div>
                             </div>
                         </div>
@@ -409,13 +404,20 @@
             </div>
 
             <!-- Drive Connection Status Banner -->
-            <div id="drive-status-banner" class="mx-5 mt-4 p-3 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-between text-xs">
-                <div class="flex items-center gap-2 text-emerald-900">
+            <div id="drive-status-banner" class="mx-5 mt-4 p-3 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-between gap-2 text-xs">
+                <div class="flex items-center gap-2 text-emerald-900 min-w-0">
                     <svg class="w-4 h-4 text-emerald-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
                     </svg>
-                    <span id="drive-banner-msg">Terhubung ke Google Drive Mempelai.</span>
+                    <span id="drive-banner-msg" class="truncate">Terhubung ke Google Drive Mempelai.</span>
                 </div>
+                <button type="button" id="btn-download-guest-zip" onclick="downloadGuestRollZip()" class="hidden px-3 py-1.5 rounded-lg bg-charcoal hover:bg-stone-800 text-cream font-bold text-[11px] flex items-center gap-1.5 shadow-sm shrink-0 cursor-pointer transition active:scale-95">
+                    <svg class="w-3.5 h-3.5 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                    </svg>
+                    <span id="txt-guest-zip-btn">Unduh Semua (ZIP)</span>
+                </button>
+            </div>
             </div>
 
             <!-- Photo Grid -->
@@ -625,15 +627,15 @@
         <!-- =========================================================
              LIGHTBOX MODAL: FULL MEMORY LENS PHOTO PREVIEW + UNIVERSAL SHARE
         ========================================================== -->
-        <div id="modal-lightbox" class="hidden fixed inset-0 z-[75] bg-black/85 backdrop-blur-sm flex items-center justify-center p-5" onclick="closeLightbox(event)">
-            <div class="w-full max-w-[320px] bg-[#FDFBF7] p-3 rounded-2xl shadow-2xl relative" onclick="event.stopPropagation()">
-                <button type="button" onclick="closeLightbox()" class="absolute -top-3 -right-3 w-8 h-8 rounded-full bg-charcoal text-white flex items-center justify-center shadow-lg cursor-pointer">
+        <div id="modal-lightbox" class="hidden fixed inset-0 z-[75] bg-black/85 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeLightbox(event)">
+            <div class="w-full max-w-[320px] max-h-[92dvh] overflow-y-auto bg-[#FDFBF7] p-3 rounded-2xl shadow-2xl relative" onclick="event.stopPropagation()">
+                <button type="button" onclick="closeLightbox()" class="absolute top-2 right-2 z-10 w-8 h-8 rounded-full bg-charcoal/90 text-white flex items-center justify-center shadow-lg cursor-pointer">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
                     </svg>
                 </button>
-                <div class="w-full bg-stone-100 rounded-lg overflow-hidden mb-3">
-                    <img id="lightbox-img" src="" alt="Memory Lens Preview" class="w-full h-auto block">
+                <div class="w-full bg-stone-100 rounded-lg overflow-hidden mb-3 flex items-center justify-center">
+                    <img id="lightbox-img" src="" alt="Memory Lens Preview" class="max-h-[64dvh] w-auto max-w-full h-auto block mx-auto">
                 </div>
                 <div class="flex items-center justify-between gap-2 px-1">
                     <div class="min-w-0">
@@ -691,6 +693,9 @@
                 gallerySubtitle: (used) => `Terpakai <span id="gallery-count-text" class="font-bold text-charcoal">${used}</span> dari 23 kuota foto`,
                 takePhotoBtn: 'Ambil Foto',
                 driveConnected: 'Terhubung ke Google Drive Mempelai.',
+                downloadAllZipBtn: 'Unduh Semua (ZIP)',
+                preparingGuestZip: (n) => `Menyiapkan file ZIP (${n} foto)...`,
+                guestZipSuccess: 'Semua foto rol film berhasil diunduh (ZIP)!',
                 emptyGalleryTitle: 'Belum Ada Jepretan',
                 emptyGalleryDesc: 'Mulai ambil foto candid pertama Anda untuk kedua mempelai!',
                 shareBtn: 'Share',
@@ -728,6 +733,9 @@
                 gallerySubtitle: (used) => `Used <span id="gallery-count-text" class="font-bold text-charcoal">${used}</span> of 23 photo shots`,
                 takePhotoBtn: 'Take Photo',
                 driveConnected: 'Connected to Couple’s Google Drive.',
+                downloadAllZipBtn: 'Download All (ZIP)',
+                preparingGuestZip: (n) => `Preparing ZIP file (${n} photos)...`,
+                guestZipSuccess: 'All film roll photos downloaded (ZIP)!',
                 emptyGalleryTitle: 'No Shots Yet',
                 emptyGalleryDesc: 'Start capturing your first candid photo for the happy couple!',
                 shareBtn: 'Share',
@@ -789,7 +797,7 @@
             photos: [],
             drivePhotos: [],
             currentFilter: 'natural',
-            dateStampEnabled: true,
+            dateStampEnabled: false,
             facingMode: 'environment',
             stream: null,
             renderLoopId: null,
@@ -846,9 +854,6 @@
             setText('txt-quota-title', t.quotaTitle);
             setText('txt-quota-desc', t.quotaDesc);
             setText('txt-quota-btn', t.quotaBtn);
-            setText('txt-review-label', t.reviewLabel);
-            setText('txt-confirm-upload', t.confirmUpload);
-            setText('txt-retake-btn', t.retakeBtn);
             setText('txt-gallery-title', t.galleryTitle);
             setText('txt-take-photo-btn', t.takePhotoBtn);
             setText('drive-banner-msg', t.driveConnected);
@@ -956,23 +961,12 @@
                 gallerySubtitle.innerHTML = t.gallerySubtitle(used);
             }
 
-            const lastThumbPreview = document.getElementById('last-thumb-preview');
-            const lastThumbIcon = document.getElementById('last-thumb-icon');
-            if (used > 0 && lastThumbPreview && lastThumbIcon) {
-                lastThumbPreview.src = state.photos[used - 1].dataUrl;
-                lastThumbPreview.classList.remove('hidden');
-                lastThumbIcon.classList.add('hidden');
-            } else if (lastThumbPreview && lastThumbIcon) {
-                lastThumbPreview.classList.add('hidden');
-                lastThumbIcon.classList.remove('hidden');
-            }
-
-            const quotaOverlay = document.getElementById('quota-empty-overlay');
-            if (quotaOverlay) {
-                if (remaining === 0) {
-                    quotaOverlay.classList.remove('hidden');
+            const guestZipBtn = document.getElementById('btn-download-guest-zip');
+            if (guestZipBtn) {
+                if (used > 0) {
+                    guestZipBtn.classList.remove('hidden');
                 } else {
-                    quotaOverlay.classList.add('hidden');
+                    guestZipBtn.classList.add('hidden');
                 }
             }
         }
@@ -1334,17 +1328,6 @@
 
             applyFilmPixelEffect(pCtx, photoW, photoH, state.currentFilter);
 
-            if (state.dateStampEnabled) {
-                pCtx.save();
-                pCtx.font = 'bold 68px "Courier Prime", monospace';
-                pCtx.fillStyle = '#FBBF24';
-                pCtx.shadowColor = 'rgba(0,0,0,0.85)';
-                pCtx.shadowBlur = 14;
-                pCtx.textAlign = 'right';
-                pCtx.fillText(getFormattedDateStamp(), photoW - 72, photoH - 72);
-                pCtx.restore();
-            }
-
             state.caption = '';
             state.photoBuf = photoBuf;
             return renderFramedPrint();
@@ -1385,30 +1368,35 @@
             const chinHeight = frameH - chinTop;
             const chinCenterY = chinTop + chinHeight / 2;
 
-            // Left block: Holy Matrimony / of / Kevin & Lala (posisi blok di kiri, teks di dalamnya rata tengah)
+            // Left block: Holy Matrimony / of / Kevin & Lala / 19-12-26 (posisi blok di kiri, teks di dalamnya rata tengah)
             ctx.save();
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
 
             const coupleText = (state.settings.coupleNames || 'Kevin & Lala').slice(0, 24);
-            ctx.font = 'italic bold 58px "Playfair Display", Georgia, serif';
+            const frameDateText = '19-12-26';
+            ctx.font = 'italic bold 56px "Playfair Display", Georgia, serif';
             const coupleWidth = ctx.measureText(coupleText).width;
-            ctx.font = '500 40px "Plus Jakarta Sans", sans-serif';
+            ctx.font = '500 38px "Plus Jakarta Sans", sans-serif';
             const headerWidth = ctx.measureText('Holy Matrimony').width;
             const leftBlockWidth = Math.max(coupleWidth, headerWidth);
             const leftBlockCenterX = (borderSide + 8) + leftBlockWidth / 2;
 
             ctx.fillStyle = '#78716C';
-            ctx.font = '500 40px "Plus Jakarta Sans", sans-serif';
-            ctx.fillText('Holy Matrimony', leftBlockCenterX, chinCenterY - 62);
+            ctx.font = '500 38px "Plus Jakarta Sans", sans-serif';
+            ctx.fillText('Holy Matrimony', leftBlockCenterX, chinCenterY - 82);
 
             ctx.fillStyle = '#A8A29E';
-            ctx.font = 'italic 36px "Playfair Display", Georgia, serif';
-            ctx.fillText('of', leftBlockCenterX, chinCenterY - 11);
+            ctx.font = 'italic 34px "Playfair Display", Georgia, serif';
+            ctx.fillText('of', leftBlockCenterX, chinCenterY - 34);
 
             ctx.fillStyle = FR.fg;
-            ctx.font = 'italic bold 58px "Playfair Display", Georgia, serif';
-            ctx.fillText(coupleText, leftBlockCenterX, chinCenterY + 52);
+            ctx.font = 'italic bold 56px "Playfair Display", Georgia, serif';
+            ctx.fillText(coupleText, leftBlockCenterX, chinCenterY + 24);
+
+            ctx.fillStyle = '#78716C';
+            ctx.font = 'bold 34px "Courier Prime", monospace';
+            ctx.fillText(frameDateText, leftBlockCenterX, chinCenterY + 84);
             ctx.restore();
 
             // Right side: By : [nama tamu]
@@ -1510,8 +1498,8 @@
         }
 
         function retakePhoto() {
-            state.pendingDataUrl = null;
-            startCameraExperience();
+            read.readAsDataURL(file);
+            event.target.value = '';
         }
 
         /**
@@ -1786,34 +1774,6 @@
                 const r = await postApi({ action: 'check_name', guestName: raw });
                 return r.status !== 'name_taken';
             } catch (e) { return true; } // server tetap memvalidasi saat upload
-        }
-
-        async function confirmAndUploadPhoto() {
-            const t = I18N[state.lang];
-            if (!guardOpen()) return;
-            if (!state.pendingDataUrl) return;
-            if (state.photos.length >= MAX_PHOTOS) { showToast(t.toastQuotaFull, 'warning'); switchScreen('gallery'); return; }
-            const btn = $('btn-confirm-upload'), html = btn.innerHTML;
-            btn.disabled = true; btn.innerHTML = `<span>${t.uploading}</span>`;
-            const n = state.photos.length + 1;
-            const rec = {
-                id: 'local_' + Date.now(),
-                filename: `MemoryLens_${normalizeGuestKey(state.guestName).replace(/ /g, '-') || 'guest'}_Shot${n}_${Date.now()}.jpg`,
-                guestName: state.guestName, filter: state.currentFilter, frame: state.frame, caption: state.caption,
-                timestamp: new Date().toISOString(), dataUrl: state.pendingDataUrl, synced: false
-            };
-            try { await idb.put(rec); } catch (e) {
-                showToast('Penyimpanan HP penuh. Kosongkan ruang lalu coba lagi.', 'error');
-                btn.disabled = false; btn.innerHTML = html; return;
-            }
-            state.photos.push(rec); state.pendingDataUrl = null;
-            await uploadRecord(rec);
-            btn.disabled = false; btn.innerHTML = html;
-            updateQuotaUI();
-            if (rec.synced) showToast(t.toastSavedDrive(n), 'success');
-            else if (rec.fatal) showToast('Ditolak server (' + rec.error + '). Foto tetap tersimpan di HP.', 'error');
-            else showToast('Foto aman di HP dan akan dikirim otomatis saat koneksi pulih.', 'warning');
-            if (state.photos.length >= MAX_PHOTOS) switchScreen('gallery'); else startCameraExperience();
         }
 
         /* ---- Galeri tamu ---- */
@@ -2315,16 +2275,35 @@
             if (!pwd) { showToast('Masukkan password admin.', 'warning'); return; }
             if (!ok) { showToast('Ketik HAPUS SEMUA untuk konfirmasi.', 'warning'); return; }
             const go = $('mr-go'); go.disabled = true; go.textContent = 'Menghapus...';
+            let totalDeleted = 0;
             try {
-                const r = await postApi({ action: 'reset_all', pwd });
-                if (r.status === 'success') {
-                    await wipeLocal(); localStorage.setItem('wedding_cam_epoch', r.epoch);
-                    $('mr-dialog').remove();
-                    showToast(`Reset selesai: ${r.deleted} foto dipindah ke Trash.`, 'success');
-                    return;
+                // Loop bertahap agar tidak kena batas timeout Google Apps Script jika foto sangat banyak
+                let hasMore = true;
+                while (hasMore) {
+                    const r = await postApi({ action: 'reset_all', pwd });
+                    if (r.status === 'success') {
+                        totalDeleted += (r.deleted || 0);
+                        hasMore = !!r.hasMore;
+                        if (!hasMore) {
+                            await wipeLocal();
+                            localStorage.setItem('wedding_cam_epoch', r.epoch);
+                            if (sessionStorage.getItem(SESSION_KEYS.BRIDE_UNLOCKED) === 'true') {
+                                await fetchPhotosFromDrive(true);
+                            }
+                            $('mr-dialog').remove();
+                            showToast(`Master Reset selesai! ${totalDeleted} foto dipindah ke Trash & kuota semua tamu direset.`, 'success');
+                            return;
+                        }
+                        go.textContent = `Menghapus (${totalDeleted})...`;
+                    } else {
+                        showToast(r.status === 'unauthorized' ? 'Password admin salah.' : (r.message || 'Reset gagal.'), 'error');
+                        go.disabled = false; go.textContent = 'Hapus Semua';
+                        return;
+                    }
                 }
-                showToast(r.status === 'unauthorized' ? 'Password admin salah.' : (r.message || 'Reset gagal.'), 'error');
-            } catch (e) { showToast('Gagal terhubung / proses terlalu lama. Cek Drive lalu coba lagi.', 'error'); }
+            } catch (e) {
+                showToast('Gagal terhubung / proses terputus. Silakan klik Hapus Semua lagi untuk melanjutkan.', 'error');
+            }
             go.disabled = false; go.textContent = 'Hapus Semua';
         }
 
