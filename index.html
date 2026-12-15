@@ -1067,12 +1067,18 @@ function fixSharing() {
                     fetchPhotosFromDrive(true);
                 }
 
-                initGate();
-                bootPhotos();
+                (async () => {
+                    showGateLoading();
+                    await bootPhotos();
+                    initGate();
+                })();
                 applyA11y();
                 document.addEventListener('visibilitychange', () => {
-                    if (document.visibilityState === 'visible' && sessionStorage.getItem(SESSION_KEYS.BRIDE_UNLOCKED) === 'true') {
-                        fetchPhotosFromDrive(true);
+                    if (document.visibilityState === 'visible') {
+                        checkEpoch();
+                        if (sessionStorage.getItem(SESSION_KEYS.BRIDE_UNLOCKED) === 'true') {
+                            fetchPhotosFromDrive(true);
+                        }
                     }
                 });
             } catch (err) {
@@ -1904,7 +1910,7 @@ function fixSharing() {
                 localStorage.removeItem(STORAGE_KEYS.PHOTOS);
                 state.photos = (await idb.all()).sort((a, b) => (a.timestamp || '').localeCompare(b.timestamp || ''));
             } catch (e) { console.warn('IDB error', e); }
-            await checkEpoch();
+            await checkEpoch(true);
             updateQuotaUI();
             flushQueue();
             setInterval(flushQueue, 30000);
@@ -2263,12 +2269,16 @@ function fixSharing() {
             const gi = $('guest-name-input'); if (gi) gi.value = '';
             updateQuotaUI(); try { renderBrideGuestPreview(); } catch (e) { }
         }
-        async function checkEpoch() { // HP yang pernah dipakai sebelum reset otomatis dibersihkan & sinkron OPEN_AT
+        async function checkEpoch(isInitial = false) { // HP yang pernah dipakai sebelum reset otomatis dibersihkan & sinkron OPEN_AT
             try {
                 const r = await postApi({ action: 'epoch' });
                 if (r.status !== 'ok') return;
                 if (r.now) state.timeOffset = r.now - Date.now();
-                if (r.openAt) state.openAt = Number(r.openAt);
+                if (r.openAt) {
+                    state.openAt = Number(r.openAt);
+                    localStorage.setItem('wedding_cam_open_at', String(state.openAt));
+                }
+                state.gateSynced = true;
                 let changed = false;
                 if (r.coupleNames && r.coupleNames !== state.settings.coupleNames) { state.settings.coupleNames = r.coupleNames; changed = true; }
                 if (r.weddingDate && r.weddingDate !== state.settings.weddingDate) { state.settings.weddingDate = r.weddingDate; changed = true; }
@@ -2279,10 +2289,12 @@ function fixSharing() {
                     const gateTitle = document.querySelector('#gate h1');
                     if (gateTitle) gateTitle.textContent = state.settings.coupleNames;
                 }
-                tickGate();
+                if (!isInitial) tickGate();
                 if (r.epoch !== (localStorage.getItem('wedding_cam_epoch') || '0')) await wipeLocal();
                 localStorage.setItem('wedding_cam_epoch', r.epoch);
-            } catch (e) { }
+            } catch (e) {
+                state.gateSynced = true;
+            }
         }
         function openMasterReset() {
             if ($('mr-dialog')) return;
@@ -2321,12 +2333,24 @@ function fixSharing() {
         }
 
         /* ---- Gerbang waktu: countdown sampai jam buka (server = sumber kebenaran) ---- */
-        state.openAt = Date.parse('2026-12-19T09:00:00+07:00');
+        const cachedOpenAt = Number(localStorage.getItem('wedding_cam_open_at') || '0');
+        state.openAt = cachedOpenAt > 0 ? cachedOpenAt : Date.parse('2026-12-19T09:00:00+07:00');
         state.timeOffset = 0;
+        state.gateSynced = false;
         const nowMs = () => Date.now() + state.timeOffset;
-        const isOpen = () => nowMs() >= state.openAt;
+        const isOpen = () => state.gateSynced && nowMs() >= state.openAt;
         function guardOpen() { if (isOpen()) return true; tickGate(); return false; }
         async function startCameraExperience() { if (!guardOpen()) return; return _startCameraExperienceImpl(); }
+        function showGateLoading() {
+            if ($('gate-loader')) return;
+            const l = document.createElement('div');
+            l.id = 'gate-loader';
+            l.className = 'fixed inset-0 z-[46] bg-cream flex flex-col items-center justify-center text-center p-8';
+            l.innerHTML = `<p class="font-mono text-[11px] tracking-widest uppercase text-stone-500 mb-3">Memory Lens</p>
+                <div class="w-6 h-6 border-2 border-stone-300 border-t-charcoal rounded-full animate-spin mb-3"></div>
+                <p class="text-xs text-stone-500">${state.lang === 'id' ? 'Memuat jadwal acara...' : 'Loading event schedule...'}</p>`;
+            document.body.appendChild(l);
+        }
         function buildGate() {
             if ($('gate')) return;
             const g = document.createElement('div');
@@ -2341,6 +2365,9 @@ function fixSharing() {
             document.body.appendChild(g);
         }
         function tickGate() {
+            const loader = $('gate-loader');
+            if (loader && state.gateSynced) loader.remove();
+            if (!state.gateSynced) return;
             if (isOpen()) {
                 const g = $('gate');
                 if (g) {
@@ -2361,7 +2388,7 @@ function fixSharing() {
         function initGate() {
             tickGate();
             setInterval(tickGate, 1000);
-            new MutationObserver(() => { if (!isOpen() && !$('gate')) tickGate(); }).observe(document.body, { childList: true });
+            new MutationObserver(() => { if (state.gateSynced && !isOpen() && !$('gate')) tickGate(); }).observe(document.body, { childList: true });
         }
 
         /* ---- Aksesibilitas ---- */
