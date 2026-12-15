@@ -338,7 +338,10 @@
             <!-- Film Filter Selector Strip -->
             <div class="bg-stone-950 pt-2.5 pb-1 px-3 border-t border-stone-900">
                 <div class="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5">
-                    <button type="button" onclick="setFilter('kodak')" data-filter="kodak" class="filter-chip px-3 py-1.5 rounded-full text-xs font-semibold bg-gold text-charcoal transition shrink-0 cursor-pointer">
+                    <button type="button" onclick="setFilter('natural')" data-filter="natural" class="filter-chip px-3 py-1.5 rounded-full text-xs font-semibold bg-gold text-charcoal transition shrink-0 cursor-pointer">
+                        Natural
+                    </button>
+                    <button type="button" onclick="setFilter('kodak')" data-filter="kodak" class="filter-chip px-3 py-1.5 rounded-full text-xs font-semibold bg-stone-900 text-stone-400 hover:text-white transition shrink-0 cursor-pointer">
                         Warm Film
                     </button>
                     <button type="button" onclick="setFilter('golden')" data-filter="golden" class="filter-chip px-3 py-1.5 rounded-full text-xs font-semibold bg-stone-900 text-stone-400 hover:text-white transition shrink-0 cursor-pointer">
@@ -359,21 +362,20 @@
                     <button type="button" onclick="setFilter('noir')" data-filter="noir" class="filter-chip px-3 py-1.5 rounded-full text-xs font-semibold bg-stone-900 text-stone-400 hover:text-white transition shrink-0 cursor-pointer">
                         High Noir
                     </button>
-                    <button type="button" onclick="setFilter('natural')" data-filter="natural" class="filter-chip px-3 py-1.5 rounded-full text-xs font-semibold bg-stone-900 text-stone-400 hover:text-white transition shrink-0 cursor-pointer">
-                        Natural
-                    </button>
                 </div>
             </div>
 
             <!-- Bottom Camera Controls -->
             <div class="px-6 py-4 bg-stone-950 flex items-center justify-between">
-                <!-- Gallery Thumbnail Button -->
-                <button type="button" onclick="switchScreen('gallery')" class="relative w-12 h-12 rounded-xl bg-stone-900 border border-stone-700 overflow-hidden flex items-center justify-center group cursor-pointer">
-                    <img id="last-thumb-preview" src="" alt="" class="hidden w-full h-full object-cover">
-                    <svg id="last-thumb-icon" class="w-5 h-5 text-stone-400 group-hover:text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
-                    </svg>
-                    <span id="gallery-badge-count" class="absolute -top-1 -right-1 bg-terracotta text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">
+                <!-- Gallery Thumbnail Button (Wrapper allows counter badge to sit cleanly outside overflow-hidden box) -->
+                <button type="button" onclick="switchScreen('gallery')" class="relative w-12 h-12 flex items-center justify-center group cursor-pointer" aria-label="Buka galeri foto">
+                    <div class="w-12 h-12 rounded-xl bg-stone-900 border border-stone-700 overflow-hidden flex items-center justify-center">
+                        <img id="last-thumb-preview" src="" alt="" class="hidden w-full h-full object-cover">
+                        <svg id="last-thumb-icon" class="w-5 h-5 text-stone-400 group-hover:text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                        </svg>
+                    </div>
+                    <span id="gallery-badge-count" class="absolute -top-1.5 -right-1.5 z-10 bg-terracotta text-white font-mono text-[11px] font-bold min-w-[20px] h-5 px-1 rounded-full border-2 border-stone-950 shadow-md flex items-center justify-center">
                         0
                     </span>
                 </button>
@@ -792,7 +794,7 @@
             guestName: '',
             photos: [],
             drivePhotos: [],
-            currentFilter: 'kodak',
+            currentFilter: 'natural',
             dateStampEnabled: true,
             facingMode: 'environment',
             stream: null,
@@ -1093,12 +1095,12 @@
         function startViewfinderCanvasLoop() {
             const video = document.getElementById('camera-video');
             const canvas = document.getElementById('viewfinder-canvas');
-            const ctx = canvas.getContext('2d', { willReadFrequently: true });
+            // Smooth 60fps viewfinder resolution on iOS Safari while final capture remains full 4K
+            canvas.width = 360;
+            canvas.height = 480;
+            const ctx = canvas.getContext('2d', { willReadFrequently: true, alpha: false });
 
-            let lastTs = 0;
-            function drawFrame(ts) {
-                if (ts && ts - lastTs < 33 && state.stream) { state.renderLoopId = requestAnimationFrame(drawFrame); return; }
-                lastTs = ts || 0;
+            function drawFrame() {
                 if (!state.stream) return;
 
                 if (video.readyState >= video.HAVE_CURRENT_DATA && video.videoWidth > 0 && video.videoHeight > 0) {
@@ -1125,7 +1127,9 @@
                     ctx.drawImage(video, sx, sy, sw, sh, 0, 0, canvas.width, canvas.height);
                     ctx.restore();
 
-                    applyFilmPixelEffect(ctx, canvas.width, canvas.height, state.currentFilter);
+                    if (state.currentFilter && state.currentFilter !== 'natural') {
+                        applyFilmPixelEffect(ctx, canvas.width, canvas.height, state.currentFilter);
+                    }
                 }
 
                 state.renderLoopId = requestAnimationFrame(drawFrame);
