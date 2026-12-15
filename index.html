@@ -83,14 +83,12 @@
 
         /* Keep raw video stream strictly inline & invisible so iOS Safari never launches native fullscreen player */
         video#camera-video {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 1px;
-            height: 1px;
-            opacity: 0.001;
-            pointer-events: none;
-            z-index: -1;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transform: translateZ(0);
+            will-change: transform, filter;
         }
         :focus-visible { outline: 2px solid #C59B27; outline-offset: 2px; }
         @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
@@ -233,31 +231,27 @@
 
             <!-- Center Viewfinder Area (Memory Lens 3:4 Frame) -->
             <div class="relative flex-1 min-h-0 bg-stone-950 px-4 py-3 flex flex-col items-center justify-center overflow-hidden">
-                
-                <!-- Hidden Raw Video Stream Source (Prevents iPhone Native Fullscreen Video Hijack) -->
-                <video 
-                    id="camera-video" 
-                    autoplay 
-                    playsinline 
-                    webkit-playsinline 
-                    x5-playsinline
-                    muted 
-                    disablePictureInPicture
-                    disableRemotePlayback
-                ></video>
 
                 <!-- Memory Lens White Card Frame -->
                 <div class="w-[72vw] max-w-[275px] bg-[#FDFBF7] p-2.5 pb-7 rounded-xl shadow-[0_20px_50px_rgba(0,0,0,0.8)] border border-stone-200/90 flex flex-col items-center relative">
                     
                     <!-- Memory Lens 3:4 Photo Window -->
-                    <div class="relative w-full aspect-[3/4] bg-stone-900 rounded-md overflow-hidden shadow-inner">
-                        <!-- Live Canvas Viewfinder (100% Locked Inside Frame on iPhone) -->
-                        <canvas 
-                            id="viewfinder-canvas" 
-                            width="450" 
-                            height="600" 
-                            class="w-full h-full object-cover block transition-all duration-300"
-                        ></canvas>
+                    <div id="viewfinder-stage" class="relative w-full aspect-[3/4] bg-stone-900 rounded-md overflow-hidden shadow-inner">
+                        <!-- Direct GPU-Accelerated Hardware Video Viewfinder (True 60fps on iOS & Android) -->
+                        <video 
+                            id="camera-video" 
+                            autoplay 
+                            playsinline 
+                            webkit-playsinline 
+                            x5-playsinline
+                            muted 
+                            disablePictureInPicture
+                            disableRemotePlayback
+                        ></video>
+
+                        <!-- GPU Vignette & Light Leak Overlays for Instant 60fps Film Preview -->
+                        <div id="viewfinder-vignette" class="hidden absolute inset-0 pointer-events-none"></div>
+                        <div id="viewfinder-leak" class="hidden absolute inset-0 pointer-events-none"></div>
 
                         <!-- Rule of Thirds Grid -->
                         <div class="absolute inset-0 viewfinder-grid pointer-events-none"></div>
@@ -1093,49 +1087,57 @@
         }
 
         function startViewfinderCanvasLoop() {
+            // Viewfinder now renders directly via GPU-composited <video> at native 60fps
+            updateViewfinderTransform();
+            applyGpuPreviewFilter(state.currentFilter);
+        }
+
+        function updateViewfinderTransform() {
             const video = document.getElementById('camera-video');
-            const canvas = document.getElementById('viewfinder-canvas');
-            // Smooth 60fps viewfinder resolution on iOS Safari while final capture remains full 4K
-            canvas.width = 360;
-            canvas.height = 480;
-            const ctx = canvas.getContext('2d', { willReadFrequently: true, alpha: false });
+            if (!video) return;
+            const z = state.zoom || 1;
+            const mirror = state.facingMode === 'user' ? 'scaleX(-1) ' : '';
+            video.style.transform = `${mirror}scale(${z}) translateZ(0)`;
+        }
 
-            function drawFrame() {
-                if (!state.stream) return;
+        function applyGpuPreviewFilter(filterName) {
+            const video = document.getElementById('camera-video');
+            const vig = document.getElementById('viewfinder-vignette');
+            const leak = document.getElementById('viewfinder-leak');
+            if (!video) return;
 
-                if (video.readyState >= video.HAVE_CURRENT_DATA && video.videoWidth > 0 && video.videoHeight > 0) {
-                    const targetRatio = 3 / 4;
-                    const vw = video.videoWidth;
-                    const vh = video.videoHeight;
-                    const videoRatio = vw / vh;
+            const cssFilters = {
+                natural: 'none',
+                kodak: 'contrast(1.08) saturate(1.18) sepia(0.16) brightness(1.03)',
+                golden: 'contrast(1.06) saturate(1.25) sepia(0.28) hue-rotate(-8deg) brightness(1.05)',
+                vintage90: 'contrast(0.92) saturate(0.88) sepia(0.22) brightness(1.05)',
+                pastel: 'contrast(0.90) saturate(0.85) brightness(1.10)',
+                cinematic: 'contrast(1.14) saturate(1.15) hue-rotate(-6deg)',
+                bw: 'grayscale(1) contrast(1.22) brightness(1.02)',
+                noir: 'grayscale(1) contrast(1.52) brightness(0.95)'
+            };
 
-                    let sx = 0, sy = 0, sw = vw, sh = vh;
-                    if (videoRatio > targetRatio) {
-                        sw = vh * targetRatio;
-                        sx = (vw - sw) / 2;
-                    } else {
-                        sh = vw / targetRatio;
-                        sy = (vh - sh) / 2;
-                    }
+            video.style.filter = cssFilters[filterName] || 'none';
 
-                    ctx.save();
-                    if (state.facingMode === 'user') {
-                        ctx.translate(canvas.width, 0);
-                        ctx.scale(-1, 1);
-                    }
-                    ({ sx, sy, sw, sh } = zoomRect(sx, sy, sw, sh));
-                    ctx.drawImage(video, sx, sy, sw, sh, 0, 0, canvas.width, canvas.height);
-                    ctx.restore();
-
-                    if (state.currentFilter && state.currentFilter !== 'natural') {
-                        applyFilmPixelEffect(ctx, canvas.width, canvas.height, state.currentFilter);
-                    }
+            if (vig) {
+                if (filterName === 'kodak' || filterName === 'vintage90' || filterName === 'noir' || filterName === 'cinematic') {
+                    vig.classList.remove('hidden');
+                    vig.style.background = filterName === 'noir'
+                        ? 'radial-gradient(circle, rgba(0,0,0,0) 45%, rgba(0,0,0,0.45) 100%)'
+                        : 'radial-gradient(circle, rgba(0,0,0,0) 48%, rgba(0,0,0,0.24) 100%)';
+                } else {
+                    vig.classList.add('hidden');
                 }
-
-                state.renderLoopId = requestAnimationFrame(drawFrame);
             }
 
-            state.renderLoopId = requestAnimationFrame(drawFrame);
+            if (leak) {
+                if (filterName === 'golden' || filterName === 'vintage90') {
+                    leak.classList.remove('hidden');
+                    leak.style.background = 'linear-gradient(135deg, rgba(255,145,65,0.24) 0%, rgba(255,145,65,0) 60%)';
+                } else {
+                    leak.classList.add('hidden');
+                }
+            }
         }
 
         async function flipCamera() {
@@ -1238,6 +1240,7 @@
 
         function setFilter(filterName) {
             state.currentFilter = filterName;
+            applyGpuPreviewFilter(filterName);
             document.querySelectorAll('.filter-chip').forEach(btn => {
                 if (btn.dataset.filter === filterName) {
                     btn.className = 'filter-chip px-3 py-1.5 rounded-full text-xs font-semibold bg-gold text-charcoal transition shrink-0 cursor-pointer';
@@ -2069,7 +2072,7 @@
         }
 
         function zoomRect(sx, sy, sw, sh) { const z = state.zoom || 1, nw = sw / z, nh = sh / z; return { sx: sx + (sw - nw) / 2, sy: sy + (sh - nh) / 2, sw: nw, sh: nh }; }
-        function setZoom(v) { state.zoom = parseFloat(v) || 1; $('zoom-label').textContent = state.zoom.toFixed(1) + 'x'; }
+        function setZoom(v) { state.zoom = parseFloat(v) || 1; $('zoom-label').textContent = state.zoom.toFixed(1) + 'x'; updateViewfinderTransform(); }
         function cycleTimer() { state.timer = state.timer === 0 ? 3 : state.timer === 3 ? 10 : 0; $('btn-timer').textContent = 'Timer: ' + (state.timer ? state.timer + 's' : 'Off'); }
         async function toggleTorch() {
             const tr = state.stream && state.stream.getVideoTracks()[0]; if (!tr) return;
@@ -2089,12 +2092,12 @@
         /* ---- Kamera: auto resolusi tertinggi (hingga 4K), auto-exposure/focus/WB, zoom, timer, senter ---- */
         async function initCameraStream() {
             stopCameraStream();
-            const video = $('camera-video'), fb = $('camera-fallback'), cv = $('viewfinder-canvas'), badge = $('cam-res-badge');
+            const video = $('camera-video'), fb = $('camera-fallback'), stage = $('viewfinder-stage'), badge = $('cam-res-badge');
             const profiles = [
-                { width: { ideal: 3840, min: 1920 }, height: { ideal: 2160, min: 1080 } },
-                { width: { ideal: 2560 }, height: { ideal: 1440 } },
-                { width: { ideal: 1920 }, height: { ideal: 1080 } },
-                {}
+                { width: { ideal: 3840, min: 1920 }, height: { ideal: 2160, min: 1080 }, frameRate: { ideal: 60, min: 30 } },
+                { width: { ideal: 2560 }, height: { ideal: 1440 }, frameRate: { ideal: 60, min: 30 } },
+                { width: { ideal: 1920 }, height: { ideal: 1080 }, frameRate: { ideal: 60, min: 30 } },
+                { frameRate: { ideal: 60, min: 30 } }
             ];
             let stream = null;
             for (const res of profiles) {
@@ -2102,8 +2105,7 @@
                     stream = await navigator.mediaDevices.getUserMedia({
                         video: {
                             facingMode: { ideal: state.facingMode },
-                            ...res,
-                            frameRate: { ideal: 30 }
+                            ...res
                         },
                         audio: false
                     });
@@ -2142,6 +2144,7 @@
                     await track.applyConstraints({
                         width: { ideal: Math.min(maxW, 4096) },
                         height: { ideal: Math.min(maxH, 3072) },
+                        frameRate: { ideal: 60 },
                         advanced: Object.keys(autoAdv).length ? [autoAdv] : undefined
                     });
                 } catch (e) { /* sebagian browser mobile tidak mengizinkan post-applyConstraints */ }
@@ -2156,7 +2159,7 @@
 
                 state.torch = false;
                 $('btn-torch').classList.toggle('hidden', !caps.torch);
-                cv.onclick = tapFocus;
+                if (stage) stage.onclick = tapFocus;
                 startViewfinderCanvasLoop();
             } catch (err) {
                 console.warn('Kamera gagal diputar:', err);
@@ -2167,7 +2170,7 @@
 
         function countdown(sec) {
             return new Promise(resolve => {
-                const parent = $('viewfinder-canvas')?.parentElement;
+                const parent = $('viewfinder-stage');
                 if (!parent) { resolve(); return; }
                 const badge = document.createElement('div');
                 badge.className = 'absolute inset-0 flex items-center justify-center bg-black/40 text-white font-mono text-6xl font-bold z-20 pointer-events-none';
