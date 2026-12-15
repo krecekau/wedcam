@@ -856,6 +856,7 @@
             setText('txt-gallery-title', t.galleryTitle);
             setText('txt-take-photo-btn', t.takePhotoBtn);
             setText('drive-banner-msg', t.driveConnected);
+            setText('txt-guest-zip-btn', t.downloadAllZipBtn);
             setText('txt-lightbox-share', t.shareBtn);
             setText('txt-lightbox-download', t.downloadBtn);
 
@@ -1080,7 +1081,6 @@
         }
 
         function startViewfinderCanvasLoop() {
-            // Viewfinder now renders directly via GPU-composited <video> at native 60fps
             updateViewfinderTransform();
             applyGpuPreviewFilter(state.currentFilter);
         }
@@ -1307,7 +1307,6 @@
          * ============================================================================
          */
         function composePaperPrintCanvas(sourceDrawable, sx, sy, sw, sh, mirrorHorizontal) {
-            // 4K UHD Print Resolution (2160 x 3060 total print, 1940 x 2586 3:4 photo window)
             const photoW = 1940;
             const photoH = 2586;
             const photoBuf = document.createElement('canvas');
@@ -1367,7 +1366,6 @@
             const chinHeight = frameH - chinTop;
             const chinCenterY = chinTop + chinHeight / 2;
 
-            // Left block: Holy Matrimony / of / Kevin & Lala / 19-12-26 (posisi blok di kiri, teks di dalamnya rata tengah)
             ctx.save();
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
@@ -1398,7 +1396,6 @@
             ctx.fillText(frameDateText, leftBlockCenterX, chinCenterY + 84);
             ctx.restore();
 
-            // Right side: By : [nama tamu]
             ctx.save();
             ctx.fillStyle = FR.fg;
             ctx.font = 'italic bold 50px "Playfair Display", Georgia, serif';
@@ -1408,7 +1405,6 @@
             ctx.fillText(byGuestText.slice(0, 26), frameW - borderSide - 8, chinCenterY);
             ctx.restore();
 
-            // Kualitas 0.98 agar ukuran file maksimal (~2-3.5 MB) dan tetap lolos batas 4.8 MB base64 server
             let dataUrl = outCanvas.toDataURL('image/jpeg', 0.98);
             if (dataUrl.length > 4700000) {
                 dataUrl = outCanvas.toDataURL('image/jpeg', 0.95);
@@ -1493,11 +1489,6 @@
                 img.src = e.target.result;
             };
             reader.readAsDataURL(file);
-            event.target.value = '';
-        }
-
-        function retakePhoto() {
-            read.readAsDataURL(file);
             event.target.value = '';
         }
 
@@ -1633,19 +1624,14 @@
                 if (navigator.canShare && navigator.canShare({ files: [file] })) {
                     await navigator.share({
                         files: [file],
-                        title: `Memory Lens — ${state.settings.coupleNames}`,
+                        title: `Holy Matrimony — ${state.settings.coupleNames}`,
                         text: `Holy Matrimony of ${state.settings.coupleNames} · By : ${item.guest || state.guestName || 'Guest'}`
                     });
                     return;
                 }
 
                 // Fallback for desktop browsers that do not support Web Share Level 2 file sharing
-                const link = document.createElement('a');
-                link.href = URL.createObjectURL(file);
-                link.download = item.filename || 'HolyMatrimonyK&L_Photo.jpg';
-                document.body.appendChild(link);
-                link.click();
-                document.body.removeChild(link);
+                saveFile(file);
                 showToast(t.toastShareFailed, 'info');
             } catch (err) {
                 if (err && err.name === 'AbortError') return; // User closed OS share sheet
@@ -1747,7 +1733,7 @@
 
         async function bootPhotos() {
             try {
-                for (const p of state.photos.filter(p => p.dataUrl)) await idb.put(p); // migrasi data lama
+                for (const p of state.photos.filter(p => p.dataUrl)) await idb.put(p);
                 localStorage.removeItem(STORAGE_KEYS.PHOTOS);
                 state.photos = (await idb.all()).sort((a, b) => (a.timestamp || '').localeCompare(b.timestamp || ''));
             } catch (e) { console.warn('IDB error', e); }
@@ -1772,7 +1758,7 @@
                 showToast(I18N[state.lang].toastCheckingName, 'info');
                 const r = await postApi({ action: 'check_name', guestName: raw });
                 return r.status !== 'name_taken';
-            } catch (e) { return true; } // server tetap memvalidasi saat upload
+            } catch (e) { return true; }
         }
 
         /* ---- Galeri tamu ---- */
@@ -1935,14 +1921,24 @@
 
         /* ---- Lightbox, file, moderasi ---- */
         const fileCache = new Map();
+        function formatExportFilename(rawName) {
+            const base = (rawName || `HolyMatrimonyK&L_${Date.now()}.jpg`)
+                .replace(/^MemoryLens_/i, 'HolyMatrimonyK&L_')
+                .replace(/[^a-zA-Z0-9._&-]/g, '_');
+            return base.startsWith('HolyMatrimonyK&L') ? base : `HolyMatrimonyK&L_${base}`;
+        }
+
         async function itemFile(item) {
-            const name = (item.filename || 'HolyMatrimonyK&L.jpg').replace(/[^a-zA-Z0-9._-]/g, '_');
+            const name = formatExportFilename(item.filename);
             if (item.src && item.src.startsWith('data:')) { const b = await (await fetch(item.src)).blob(); return new File([b], name, { type: b.type || 'image/jpeg' }); }
             if (!item.id) {
                 if (item.src) { const b = await (await fetch(item.src)).blob(); return new File([b], name, { type: b.type || 'image/jpeg' }); }
                 throw new Error('no id');
             }
-            if (fileCache.has(item.id)) return fileCache.get(item.id);
+            if (fileCache.has(item.id)) {
+                const cached = fileCache.get(item.id);
+                return new File([cached], name, { type: cached.type || 'image/jpeg' });
+            }
             const r = await postApi({ action: 'get_file', id: item.id, pwd: getPwd() });
             if (r.status !== 'success') throw new Error(r.status);
             const bin = atob(r.base64), u = new Uint8Array(bin.length);
@@ -1965,7 +1961,9 @@
             img.src = item.src;
             $('lightbox-guest').textContent = item.guest || item.guestName || 'Tamu Undangan';
             $('lightbox-meta').textContent = item.meta || 'MEMORY LENS';
-            const dl = $('lightbox-download'); dl.href = '#';
+            const dl = $('lightbox-download');
+            dl.href = '#';
+            dl.setAttribute('download', formatExportFilename(item.filename));
             dl.onclick = async e => { e.preventDefault(); try { saveFile(await itemFile(item)); } catch (x) { showToast(I18N[state.lang].toastShareFailed, 'warning'); } };
             let mod = $('lightbox-mod');
             if (!mod) { mod = document.createElement('div'); mod.id = 'lightbox-mod'; mod.className = 'flex gap-2 mt-3 px-1'; document.querySelector('#modal-lightbox > div').appendChild(mod); }
@@ -2103,7 +2101,6 @@
                 const caps = (track.getCapabilities && track.getCapabilities()) || {};
                 const settings = (track.getSettings && track.getSettings()) || {};
 
-                // Aktifkan mode kualitas otomatis terbaik (Continuous AF, AE, AWB & resolusi maks sensor)
                 const autoAdv = {};
                 if (Array.isArray(caps.focusMode) && caps.focusMode.includes('continuous')) autoAdv.focusMode = 'continuous';
                 if (Array.isArray(caps.exposureMode) && caps.exposureMode.includes('continuous')) autoAdv.exposureMode = 'continuous';
@@ -2118,7 +2115,7 @@
                         frameRate: { ideal: 60 },
                         advanced: Object.keys(autoAdv).length ? [autoAdv] : undefined
                     });
-                } catch (e) { /* sebagian browser mobile tidak mengizinkan post-applyConstraints */ }
+                } catch (e) {}
 
                 const actualSettings = (track.getSettings && track.getSettings()) || settings;
                 const w = actualSettings.width || video.videoWidth || 0;
@@ -2223,6 +2220,30 @@
             }
         }
 
+        async function downloadGuestRollZip() {
+            const t = I18N[state.lang];
+            if (typeof JSZip === 'undefined') {
+                showToast('Pustaka ZIP belum siap.', 'error');
+                return;
+            }
+            if (!state.photos.length) return;
+            showToast(t.preparingGuestZip(state.photos.length), 'info');
+            try {
+                const zip = new JSZip();
+                for (let i = 0; i < state.photos.length; i++) {
+                    const p = state.photos[i];
+                    const f = await itemFile({ src: p.dataUrl, filename: p.filename });
+                    zip.file(f.name, f);
+                }
+                const blob = await zip.generateAsync({ type: 'blob' });
+                const slug = normalizeGuestKey(state.guestName).replace(/ /g, '-') || 'guest';
+                saveFile(new File([blob], `HolyMatrimonyK&L_${slug}.zip`, { type: 'application/zip' }));
+                showToast(t.guestZipSuccess, 'success');
+            } catch (e) {
+                showToast('Gagal membuat file ZIP.', 'error');
+            }
+        }
+
         async function downloadZip(guestKey) {
             if (typeof JSZip === 'undefined') {
                 showToast('Pustaka ZIP belum siap.', 'error');
@@ -2276,7 +2297,6 @@
             const go = $('mr-go'); go.disabled = true; go.textContent = 'Menghapus...';
             let totalDeleted = 0;
             try {
-                // Loop bertahap agar tidak kena batas timeout Google Apps Script jika foto sangat banyak
                 let hasMore = true;
                 while (hasMore) {
                     const r = await postApi({ action: 'reset_all', pwd });
