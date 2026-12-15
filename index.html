@@ -2148,6 +2148,7 @@
                 localStorage.setItem('wedding_cam_epoch', r.epoch);
             } catch (e) {
                 state.gateSynced = true;
+                if (!isInitial) tickGate();
             }
         }
         function openMasterReset() {
