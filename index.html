@@ -1385,23 +1385,30 @@
             const chinHeight = frameH - chinTop;
             const chinCenterY = chinTop + chinHeight / 2;
 
-            // Left side: Holy Matrimony / of / Kevin & Lala
+            // Left block: Holy Matrimony / of / Kevin & Lala (posisi blok di kiri, teks di dalamnya rata tengah)
             ctx.save();
-            ctx.textAlign = 'left';
+            ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
+
+            const coupleText = (state.settings.coupleNames || 'Kevin & Lala').slice(0, 24);
+            ctx.font = 'italic bold 58px "Playfair Display", Georgia, serif';
+            const coupleWidth = ctx.measureText(coupleText).width;
+            ctx.font = '500 40px "Plus Jakarta Sans", sans-serif';
+            const headerWidth = ctx.measureText('Holy Matrimony').width;
+            const leftBlockWidth = Math.max(coupleWidth, headerWidth);
+            const leftBlockCenterX = (borderSide + 8) + leftBlockWidth / 2;
 
             ctx.fillStyle = '#78716C';
             ctx.font = '500 40px "Plus Jakarta Sans", sans-serif';
-            ctx.fillText('Holy Matrimony', borderSide + 8, chinCenterY - 62);
+            ctx.fillText('Holy Matrimony', leftBlockCenterX, chinCenterY - 62);
 
             ctx.fillStyle = '#A8A29E';
             ctx.font = 'italic 36px "Playfair Display", Georgia, serif';
-            ctx.fillText('of', borderSide + 8, chinCenterY - 11);
+            ctx.fillText('of', leftBlockCenterX, chinCenterY - 11);
 
             ctx.fillStyle = FR.fg;
             ctx.font = 'italic bold 58px "Playfair Display", Georgia, serif';
-            const coupleText = (state.settings.coupleNames || 'Kevin & Lala').slice(0, 24);
-            ctx.fillText(coupleText, borderSide + 8, chinCenterY + 52);
+            ctx.fillText(coupleText, leftBlockCenterX, chinCenterY + 52);
             ctx.restore();
 
             // Right side: By : [nama tamu]
@@ -1414,7 +1421,12 @@
             ctx.fillText(byGuestText.slice(0, 26), frameW - borderSide - 8, chinCenterY);
             ctx.restore();
 
-            return outCanvas.toDataURL('image/jpeg', 0.92);
+            // Kualitas 0.98 agar ukuran file maksimal (~2-3.5 MB) dan tetap lolos batas 4.8 MB base64 server
+            let dataUrl = outCanvas.toDataURL('image/jpeg', 0.98);
+            if (dataUrl.length > 4700000) {
+                dataUrl = outCanvas.toDataURL('image/jpeg', 0.95);
+            }
+            return dataUrl;
         }
 
         let isCapturing = false;
