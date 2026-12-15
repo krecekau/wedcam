@@ -648,7 +648,7 @@
                             </svg>
                             <span id="txt-lightbox-share">Share</span>
                         </button>
-                        <a id="lightbox-download" href="#" download="MemoryLens.jpg" class="px-3 py-1.5 rounded-lg bg-charcoal text-cream text-xs font-semibold">
+                        <a id="lightbox-download" href="#" download="HolyMatrimonyK&L.jpg" class="px-3 py-1.5 rounded-lg bg-charcoal text-cream text-xs font-semibold">
                             <span id="txt-lightbox-download">Unduh</span>
                         </a>
                     </div>
@@ -1642,7 +1642,7 @@
                 // Fallback for desktop browsers that do not support Web Share Level 2 file sharing
                 const link = document.createElement('a');
                 link.href = URL.createObjectURL(file);
-                link.download = item.filename || 'MemoryLens_Photo.jpg';
+                link.download = item.filename || 'HolyMatrimonyK&L_Photo.jpg';
                 document.body.appendChild(link);
                 link.click();
                 document.body.removeChild(link);
@@ -1936,7 +1936,7 @@
         /* ---- Lightbox, file, moderasi ---- */
         const fileCache = new Map();
         async function itemFile(item) {
-            const name = (item.filename || 'MemoryLens.jpg').replace(/[^a-zA-Z0-9._-]/g, '_');
+            const name = (item.filename || 'HolyMatrimonyK&L.jpg').replace(/[^a-zA-Z0-9._-]/g, '_');
             if (item.src && item.src.startsWith('data:')) { const b = await (await fetch(item.src)).blob(); return new File([b], name, { type: b.type || 'image/jpeg' }); }
             if (!item.id) {
                 if (item.src) { const b = await (await fetch(item.src)).blob(); return new File([b], name, { type: b.type || 'image/jpeg' }); }
@@ -2243,7 +2243,7 @@
                 }
                 const blob = await zip.generateAsync({ type: 'blob' });
                 const label = guestKey ? guestKey.replace(/ /g, '-') : 'semua-tamu';
-                saveFile(new File([blob], `MemoryLens_${label}.zip`, { type: 'application/zip' }));
+                saveFile(new File([blob], `HolyMatrimonyK&L_${label}.zip`, { type: 'application/zip' }));
                 showToast('ZIP berhasil diunduh!', 'success');
             } catch (e) {
                 showToast('Gagal membuat file ZIP.', 'error');
