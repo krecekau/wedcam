@@ -147,8 +147,8 @@
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path>
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"></path>
                     </svg>
-                    <span class="absolute -top-2 -right-2 bg-terracotta text-white font-mono text-xs font-bold px-2 py-0.5 rounded-full shadow">
-                        23 SHOT
+                    <span class="absolute -top-2 -right-2 bg-terracotta text-white font-mono text-xs font-bold px-2.5 py-0.5 rounded-full shadow">
+                        Instant Shot
                     </span>
                 </div>
 
@@ -161,13 +161,13 @@
                 <!-- Info Card -->
                 <div class="bg-white/95 border border-stone-200/80 rounded-2xl p-4 text-left shadow-sm mb-5">
                     <p id="txt-welcome-desc" class="text-sm text-stone-700 leading-relaxed mb-3">
-                        Jadilah fotografer pribadi kami hari ini! Anda memiliki <strong class="text-charcoal font-semibold">23 jepretan Memory Lens</strong> untuk mengabadikan momen candid terbaik.
+                        Jadilah fotografer pribadi kami hari ini! Layaknya kamera sekali pakai, setiap <strong class="text-charcoal font-semibold">23 jepretan Memory Lens 4K</strong> langsung tersimpan otomatis tanpa bisa diulang.
                     </p>
                     <div class="flex items-center gap-2 text-xs text-stone-600 bg-sand/70 p-2.5 rounded-xl">
                         <svg class="w-4 h-4 text-gold shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path>
                         </svg>
-                        <span id="txt-drive-note">Foto otomatis masuk ke Google Drive Mempelai.</span>
+                        <span id="txt-drive-note">Sekali jepret langsung masuk ke Google Drive Mempelai.</span>
                     </div>
                 </div>
 
@@ -307,7 +307,7 @@
                     <!-- Memory Lens Bottom Chin -->
                     <div class="w-full pt-2 px-1 flex items-center justify-between text-stone-400">
                         <span class="font-mono text-[9px] tracking-widest uppercase font-bold text-stone-400">MEMORY LENS</span>
-                        <span class="font-serif italic text-[10px] text-stone-500">3:4 Film</span>
+                        <span id="cam-res-badge" class="font-serif italic text-[10px] text-stone-500">Auto HD/4K</span>
                     </div>
                 </div>
 
@@ -390,38 +390,6 @@
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
                     </svg>
-                </button>
-            </div>
-        </section>
-
-        <!-- =========================================================
-             SCREEN 3: PHOTO REVIEW & UPLOAD CONFIRMATION
-        ========================================================== -->
-        <section id="screen-review" class="hidden flex-1 flex flex-col justify-between p-5 bg-charcoal text-white min-h-[100dvh]">
-            <div class="flex items-center justify-between">
-                <span id="txt-review-label" class="text-xs font-mono uppercase tracking-widest text-amber-400">Hasil Cetak Memory Lens</span>
-                <span id="review-shot-number" class="text-xs text-stone-400">Foto #1 dari 23</span>
-            </div>
-
-            <!-- Memory Lens Rendered Paper Frame Preview -->
-            <div class="my-auto py-3 flex justify-center">
-                <div class="w-[76vw] max-w-[295px] rounded-xl kenangan-shadow transform -rotate-1 overflow-hidden bg-[#FDFBF7]">
-                    <img id="review-image" src="" alt="Preview Foto Bingkai" class="w-full h-auto block">
-                </div>
-            </div>
-
-            <!-- Action Buttons -->
-            <div class="space-y-3">
-                <input id="caption-input" type="text" maxlength="40" oninput="onCaptionInput(this.value)" placeholder="Caption singkat (opsional)" aria-label="Caption foto" class="w-full px-3.5 py-2.5 rounded-xl bg-stone-800 text-white text-sm border border-stone-700 placeholder-stone-500">
-                <div id="frame-picker" role="radiogroup" aria-label="Pilihan frame" class="flex gap-2"></div>
-                <button type="button" id="btn-confirm-upload" onclick="confirmAndUploadPhoto()" class="w-full py-4 px-5 rounded-2xl bg-gold hover:bg-amber-500 text-charcoal font-bold text-base shadow-lg transition flex items-center justify-center gap-2 cursor-pointer">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path>
-                    </svg>
-                    <span id="txt-confirm-upload">Simpan ke Google Drive Mempelai</span>
-                </button>
-                <button type="button" id="txt-retake-btn" onclick="retakePhoto()" class="w-full py-3 px-4 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-300 font-medium text-sm transition cursor-pointer">
-                    Foto Ulang (Tidak Mengurangi Kuota)
                 </button>
             </div>
         </section>
@@ -705,8 +673,8 @@
             id: {
                 brideBtn: 'Pengantin',
                 weddingOf: 'Holy Matrimony of',
-                welcomeDesc: 'Jadilah fotografer pribadi kami hari ini! Anda memiliki <strong class="text-charcoal font-semibold">23 jepretan Memory Lens</strong> untuk mengabadikan momen candid terbaik.',
-                driveNote: 'Foto otomatis masuk ke Google Drive Mempelai.',
+                welcomeDesc: 'Jadilah fotografer pribadi kami hari ini! Layaknya kamera sekali pakai, setiap <strong class="text-charcoal font-semibold">23 jepretan Memory Lens 4K</strong> langsung tersimpan otomatis tanpa bisa diulang.',
+                driveNote: 'Sekali jepret langsung masuk ke Google Drive Mempelai.',
                 guestLabel: 'Nama Anda (Tamu Undangan)',
                 guestPlaceholder: 'Contoh: Tony Stark/Besanan Avengers',
                 openCamQuota: (rem) => `Buka Kamera (Sisa ${rem} Foto)`,
@@ -733,7 +701,7 @@
                 downloadBtn: 'Unduh',
                 toastEnterName: 'Silakan masukkan nama Anda terlebih dahulu.',
                 toastQuotaFull: 'Semua 23 kuota foto Anda sudah terpakai!',
-                toastSavedDrive: (n) => `Foto #${n} tersimpan di Google Drive!`,
+                toastSavedDrive: (n) => `Jepretan #${n}/23 (4K) tersimpan ke Google Drive!`,
                 toastPreparingShare: 'Menyiapkan foto untuk dibagikan...',
                 toastShareFailed: 'Gagal membagikan foto. Silakan gunakan tombol Unduh.',
                 toastCheckingName: 'Memeriksa ketersediaan nama...',
@@ -742,8 +710,8 @@
             en: {
                 brideBtn: 'Couple',
                 weddingOf: 'Holy Matrimony of',
-                welcomeDesc: 'Be our personal photographer today! You have <strong class="text-charcoal font-semibold">23 Memory Lens shots</strong> to capture the best candid moments.',
-                driveNote: 'Photos are automatically saved to the Couple’s Google Drive.',
+                welcomeDesc: 'Be our personal photographer today! Like a real disposable camera, each of your <strong class="text-charcoal font-semibold">23 Memory Lens 4K shots</strong> saves automatically with no retakes.',
+                driveNote: 'Every shot is saved directly to the Couple’s Google Drive.',
                 guestLabel: 'Your Name (Wedding Guest)',
                 guestPlaceholder: 'e.g. Tony Stark/Besanan Avengers',
                 openCamQuota: (rem) => `Open Camera (${rem} Shots Left)`,
@@ -770,7 +738,7 @@
                 downloadBtn: 'Save',
                 toastEnterName: 'Please enter your name first.',
                 toastQuotaFull: 'All 23 of your photo shots have been used!',
-                toastSavedDrive: (n) => `Photo #${n} saved to Google Drive!`,
+                toastSavedDrive: (n) => `Shot #${n}/23 (4K) saved to Google Drive!`,
                 toastPreparingShare: 'Preparing photo to share...',
                 toastShareFailed: 'Unable to share photo directly. Please use the Save button.',
                 toastCheckingName: 'Checking name availability...',
@@ -1041,7 +1009,7 @@
         }
 
         function switchScreen(screenName) {
-            const screens = ['welcome', 'camera', 'review', 'gallery'];
+            const screens = ['welcome', 'camera', 'gallery'];
             screens.forEach(name => {
                 const el = document.getElementById(`screen-${name}`);
                 if (el) el.classList.add('hidden');
@@ -1335,16 +1303,19 @@
 
         /**
          * ============================================================================
-         * 7. PHOTO CAPTURE, PAPER PRINT FRAME RENDERING & GOOGLE DRIVE UPLOAD
+         * 7. PHOTO CAPTURE, 4K PAPER PRINT FRAME RENDERING & INSTANT AUTO-SAVE
          * ============================================================================
          */
         function composePaperPrintCanvas(sourceDrawable, sx, sy, sw, sh, mirrorHorizontal) {
-            const photoW = 860;
-            const photoH = 1146;
+            // 4K UHD Print Resolution (2160 x 3060 total print, 1940 x 2586 3:4 photo window)
+            const photoW = 1940;
+            const photoH = 2586;
             const photoBuf = document.createElement('canvas');
             photoBuf.width = photoW;
             photoBuf.height = photoH;
             const pCtx = photoBuf.getContext('2d', { willReadFrequently: true });
+            pCtx.imageSmoothingEnabled = true;
+            pCtx.imageSmoothingQuality = 'high';
 
             pCtx.save();
             if (mirrorHorizontal) {
@@ -1358,12 +1329,12 @@
 
             if (state.dateStampEnabled) {
                 pCtx.save();
-                pCtx.font = 'bold 30px "Courier Prime", monospace';
+                pCtx.font = 'bold 68px "Courier Prime", monospace';
                 pCtx.fillStyle = '#FBBF24';
-                pCtx.shadowColor = 'rgba(0,0,0,0.8)';
-                pCtx.shadowBlur = 6;
+                pCtx.shadowColor = 'rgba(0,0,0,0.85)';
+                pCtx.shadowBlur = 14;
                 pCtx.textAlign = 'right';
-                pCtx.fillText(getFormattedDateStamp(), photoW - 32, photoH - 32);
+                pCtx.fillText(getFormattedDateStamp(), photoW - 72, photoH - 72);
                 pCtx.restore();
             }
 
@@ -1373,32 +1344,34 @@
         }
 
         function renderFramedPrint() {
-            const photoBuf = state.photoBuf, photoW = 860, photoH = 1146;
+            const photoBuf = state.photoBuf, photoW = 1940, photoH = 2586;
             const FR = FRAMES[state.frame] || FRAMES.classic;
-            const frameW = 960;
-            const frameH = 1360;
-            const borderSide = 50;
-            const borderTop = 52;
+            const frameW = 2160;
+            const frameH = 3060;
+            const borderSide = 110;
+            const borderTop = 116;
 
             const outCanvas = document.getElementById('capture-canvas');
             outCanvas.width = frameW;
             outCanvas.height = frameH;
             const ctx = outCanvas.getContext('2d');
+            ctx.imageSmoothingEnabled = true;
+            ctx.imageSmoothingQuality = 'high';
 
             ctx.fillStyle = FR.bg;
             ctx.fillRect(0, 0, frameW, frameH);
 
             ctx.strokeStyle = FR.line;
-            ctx.lineWidth = 4;
-            ctx.strokeRect(2, 2, frameW - 4, frameH - 4);
+            ctx.lineWidth = 8;
+            ctx.strokeRect(4, 4, frameW - 8, frameH - 8);
 
             ctx.fillStyle = '#E7E0D2';
-            ctx.fillRect(borderSide - 3, borderTop - 3, photoW + 6, photoH + 6);
+            ctx.fillRect(borderSide - 6, borderTop - 6, photoW + 12, photoH + 12);
 
             ctx.drawImage(photoBuf, borderSide, borderTop, photoW, photoH);
 
             ctx.strokeStyle = 'rgba(28, 25, 23, 0.14)';
-            ctx.lineWidth = 2;
+            ctx.lineWidth = 4;
             ctx.strokeRect(borderSide, borderTop, photoW, photoH);
 
             const chinTop = borderTop + photoH;
@@ -1411,38 +1384,35 @@
             ctx.textBaseline = 'middle';
 
             ctx.fillStyle = '#78716C';
-            ctx.font = '500 18px "Plus Jakarta Sans", sans-serif';
-            ctx.fillText('Holy Matrimony', borderSide + 4, chinCenterY - 28);
+            ctx.font = '500 40px "Plus Jakarta Sans", sans-serif';
+            ctx.fillText('Holy Matrimony', borderSide + 8, chinCenterY - 62);
 
             ctx.fillStyle = '#A8A29E';
-            ctx.font = 'italic 16px "Playfair Display", Georgia, serif';
-            ctx.fillText('of', borderSide + 4, chinCenterY - 5);
+            ctx.font = 'italic 36px "Playfair Display", Georgia, serif';
+            ctx.fillText('of', borderSide + 8, chinCenterY - 11);
 
             ctx.fillStyle = FR.fg;
-            ctx.font = 'italic bold 26px "Playfair Display", Georgia, serif';
+            ctx.font = 'italic bold 58px "Playfair Display", Georgia, serif';
             const coupleText = (state.settings.coupleNames || 'Kevin & Lala').slice(0, 24);
-            ctx.fillText(coupleText, borderSide + 4, chinCenterY + 23);
+            ctx.fillText(coupleText, borderSide + 8, chinCenterY + 52);
             ctx.restore();
 
             // Right side: By : [nama tamu]
             ctx.save();
             ctx.fillStyle = FR.fg;
-            ctx.font = 'italic bold 22px "Playfair Display", Georgia, serif';
+            ctx.font = 'italic bold 50px "Playfair Display", Georgia, serif';
             ctx.textAlign = 'right';
             ctx.textBaseline = 'middle';
             const byGuestText = `By : ${state.guestName || 'Tamu Undangan'}`;
-            ctx.fillText(byGuestText.slice(0, 26), frameW - borderSide - 4, state.caption ? chinCenterY - 14 : chinCenterY);
-            if (state.caption) {
-                ctx.font = 'italic 20px "Playfair Display", Georgia, serif';
-                ctx.fillText(state.caption.slice(0, 34), frameW - borderSide - 4, chinCenterY + 18);
-            }
+            ctx.fillText(byGuestText.slice(0, 26), frameW - borderSide - 8, chinCenterY);
             ctx.restore();
 
-            return outCanvas.toDataURL('image/jpeg', 0.88);
+            return outCanvas.toDataURL('image/jpeg', 0.92);
         }
 
-        function _capturePhotoNow() {
-            if (!guardOpen()) return;
+        let isCapturing = false;
+        async function _capturePhotoNow() {
+            if (!guardOpen() || isCapturing) return;
             const t = I18N[state.lang];
             if (state.photos.length >= MAX_PHOTOS) {
                 showToast(t.toastQuotaFull, 'warning');
@@ -1456,25 +1426,35 @@
                 return;
             }
 
-            playShutterSoundAndFlash();
+            isCapturing = true;
+            const shutterBtn = document.getElementById('btn-shutter');
+            if (shutterBtn) shutterBtn.disabled = true;
 
-            const targetRatio = 3 / 4;
-            const vw = video.videoWidth;
-            const vh = video.videoHeight;
-            const videoRatio = vw / vh;
+            try {
+                playShutterSoundAndFlash();
+                await new Promise(r => requestAnimationFrame(() => setTimeout(r, 20)));
 
-            let sx = 0, sy = 0, sw = vw, sh = vh;
-            if (videoRatio > targetRatio) {
-                sw = vh * targetRatio;
-                sx = (vw - sw) / 2;
-            } else {
-                sh = vw / targetRatio;
-                sy = (vh - sh) / 2;
+                const targetRatio = 3 / 4;
+                const vw = video.videoWidth;
+                const vh = video.videoHeight;
+                const videoRatio = vw / vh;
+
+                let sx = 0, sy = 0, sw = vw, sh = vh;
+                if (videoRatio > targetRatio) {
+                    sw = vh * targetRatio;
+                    sx = (vw - sw) / 2;
+                } else {
+                    sh = vw / targetRatio;
+                    sy = (vh - sh) / 2;
+                }
+
+                ({ sx, sy, sw, sh } = zoomRect(sx, sy, sw, sh));
+                const dataUrl4K = composePaperPrintCanvas(video, sx, sy, sw, sh, state.facingMode === 'user');
+                await saveDisposableShotImmediately(dataUrl4K);
+            } finally {
+                isCapturing = false;
+                if (shutterBtn) shutterBtn.disabled = false;
             }
-
-            ({ sx, sy, sw, sh } = zoomRect(sx, sy, sw, sh));
-            state.pendingDataUrl = composePaperPrintCanvas(video, sx, sy, sw, sh, state.facingMode === 'user');
-            openReviewScreen();
         }
 
         function handleNativeFileSelect(event) {
@@ -1485,7 +1465,8 @@
             const reader = new FileReader();
             reader.onload = function (e) {
                 const img = new Image();
-                img.onload = function () {
+                img.onload = async function () {
+                    playShutterSoundAndFlash();
                     const targetRatio = 3 / 4;
                     const iw = img.width;
                     const ih = img.height;
@@ -1500,10 +1481,8 @@
                         sy = (ih - sh) / 2;
                     }
 
-                    state.pendingDataUrl = composePaperPrintCanvas(
-                        img, sx, sy, sw, sh, false
-                    );
-                    openReviewScreen();
+                    const dataUrl4K = composePaperPrintCanvas(img, sx, sy, sw, sh, false);
+                    await saveDisposableShotImmediately(dataUrl4K);
                 };
                 img.src = e.target.result;
             };
@@ -1742,6 +1721,8 @@
                 else if (['name_taken', 'quota_exceeded', 'rejected', 'unauthorized'].includes(r.status)) { rec.fatal = true; rec.error = r.status; }
             } catch (e) { /* jaringan bermasalah: tetap antre */ }
             try { await idb.put(rec); } catch (e) { }
+            updateQuotaUI();
+            if (!$('screen-gallery').classList.contains('hidden')) renderGuestGallery();
         }
 
         let flushing = false;
@@ -2019,52 +2000,70 @@
         }
 
         async function moderate(op) {
-            const it = state.activeLightboxItem;
-            if (!it || !it.id) return;
-            if (op === 'delete' && !confirm('Hapus foto ini dari Google Drive (masuk Trash)?')) return;
+            const item = state.activeLightboxItem;
+            if (!item || !item.id || !getPwd()) return;
+            if (op === 'delete' && !confirm('Hapus foto ini dari Google Drive?')) return;
             try {
-                const r = await postApi({ action: 'moderate', op, id: it.id, pwd: getPwd() });
-                if (r.status !== 'success') { showToast(r.message || 'Gagal memproses.', 'error'); return; }
-                state.drivePhotos = op === 'delete' ? state.drivePhotos.filter(p => p.id !== it.id)
-                    : state.drivePhotos.map(p => p.id !== it.id ? p : { ...p, hidden: op === 'hide' ? true : op === 'unhide' ? false : p.hidden, fav: op === 'fav' ? true : op === 'unfav' ? false : p.fav });
-                closeLightbox(); renderBrideGuestPreview(); showToast('Berhasil.', 'success');
-            } catch (e) { showToast('Tidak bisa terhubung ke server.', 'error'); }
-        }
-
-        /* ---- Unduh ZIP (semua / per tamu) ---- */
-        async function downloadZip(guestKey) {
-            if (typeof JSZip === 'undefined') { showToast('Library ZIP belum termuat. Periksa koneksi internet.', 'error'); return; }
-            const list = getMergedPhotos().filter(p => !p.hidden && (p.id || p.src.startsWith('data:')) && (!guestKey || normalizeGuestKey(p.guestName) === guestKey));
-            if (!list.length) { showToast('Tidak ada foto untuk diunduh.', 'warning'); return; }
-            showToast(`Menyiapkan ZIP (${list.length} foto)...`, 'info');
-            const zip = new JSZip(), q = [...list]; let ok = 0;
-            const worker = async () => { while (q.length) { const p = q.shift(); try { zip.file(p.filename || `${p.id}.jpg`, await itemFile(p)); ok++; } catch (e) { } } };
-            await Promise.all([worker(), worker(), worker()]);
-            if (!ok) { showToast('Gagal mengambil foto.', 'error'); return; }
-            const blob = await zip.generateAsync({ type: 'blob', compression: 'STORE' });
-            saveFile(new File([blob], `MemoryLens_${guestKey ? guestKey.replace(/ /g, '-') : 'Semua'}.zip`, { type: 'application/zip' }));
-            showToast(`ZIP selesai (${ok}/${list.length} foto).`, ok === list.length ? 'success' : 'warning');
-        }
-
-        /* ---- Kamera: stream, zoom, timer, senter, tap-to-focus ---- */
-        async function initCameraStream() {
-            stopCameraStream();
-            const video = $('camera-video'), fb = $('camera-fallback'), cv = $('viewfinder-canvas');
-            try {
-                state.stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: state.facingMode }, width: { ideal: 1920 }, height: { ideal: 1440 } }, audio: false });
-                video.srcObject = state.stream; video.muted = true; video.setAttribute('playsinline', '');
-                await video.play();
-                fb.classList.add('hidden');
-                const caps = (state.stream.getVideoTracks()[0].getCapabilities && state.stream.getVideoTracks()[0].getCapabilities()) || {};
-                state.torch = false;
-                $('btn-torch').classList.toggle('hidden', !caps.torch);
-                cv.onclick = tapFocus;
-                startViewfinderCanvasLoop();
-            } catch (err) {
-                console.warn('Kamera tidak tersedia:', err);
-                state.stream = null; fb.classList.remove('hidden');
+                const r = await postApi({ action: 'moderate', id: item.id, op, pwd: getPwd() });
+                if (r.status === 'success') {
+                    closeLightbox();
+                    await fetchPhotosFromDrive(true);
+                    showToast('Perubahan disimpan.', 'success');
+                } else {
+                    showToast(r.message || 'Gagal memproses foto.', 'error');
+                }
+            } catch (e) {
+                showToast('Gagal terhubung ke server.', 'error');
             }
         }
+
+        async function saveDisposableShotImmediately(dataUrl4K) {
+            const t = I18N[state.lang];
+            if (!guardOpen() || !dataUrl4K) return;
+            if (state.photos.length >= MAX_PHOTOS) {
+                showToast(t.toastQuotaFull, 'warning');
+                switchScreen('gallery');
+                return;
+            }
+            const n = state.photos.length + 1;
+            const rec = {
+                id: 'local_' + Date.now(),
+                filename: `MemoryLens_${normalizeGuestKey(state.guestName).replace(/ /g, '-') || 'guest'}_Shot${n}_${Date.now()}.jpg`,
+                guestName: state.guestName,
+                filter: state.currentFilter,
+                frame: state.frame,
+                caption: '',
+                timestamp: new Date().toISOString(),
+                dataUrl: dataUrl4K,
+                synced: false
+            };
+            try {
+                await idb.put(rec);
+            } catch (e) {
+                showToast('Penyimpanan HP penuh. Kosongkan ruang lalu coba lagi.', 'error');
+                return;
+            }
+            state.photos.push(rec);
+            updateQuotaUI();
+            showToast(
+                state.lang === 'id'
+                    ? `Cekrek! Foto #${n}/23 (4K) otomatis tersimpan & dikirim ke Drive...`
+                    : `Snap! Photo #${n}/23 (4K) saved & uploading to Drive...`,
+                'success'
+            );
+
+            // Background upload so guest can immediately keep shooting like a real disposable camera
+            uploadRecord(rec).then(() => {
+                if (rec.fatal) {
+                    showToast('Ditolak server (' + rec.error + '). Foto tetap tersimpan di HP.', 'error');
+                }
+            });
+
+            if (state.photos.length >= MAX_PHOTOS) {
+                setTimeout(() => switchScreen('gallery'), 650);
+            }
+        }
+
         function zoomRect(sx, sy, sw, sh) { const z = state.zoom || 1, nw = sw / z, nh = sh / z; return { sx: sx + (sw - nw) / 2, sy: sy + (sh - nh) / 2, sw: nw, sh: nh }; }
         function setZoom(v) { state.zoom = parseFloat(v) || 1; $('zoom-label').textContent = state.zoom.toFixed(1) + 'x'; }
         function cycleTimer() { state.timer = state.timer === 0 ? 3 : state.timer === 3 ? 10 : 0; $('btn-timer').textContent = 'Timer: ' + (state.timer ? state.timer + 's' : 'Off'); }
@@ -2073,84 +2072,206 @@
             try { state.torch = !state.torch; await tr.applyConstraints({ advanced: [{ torch: state.torch }] }); $('btn-torch').setAttribute('aria-pressed', state.torch); }
             catch (e) { state.torch = false; showToast('Senter tidak didukung perangkat ini.', 'warning'); }
         }
-        async function tapFocus(ev) {
-            const cv = ev.currentTarget, r = cv.getBoundingClientRect(), x = (ev.clientX - r.left) / r.width, y = (ev.clientY - r.top) / r.height;
-            const ring = document.createElement('div');
-            ring.className = 'absolute w-14 h-14 rounded-full border-2 border-amber-400 pointer-events-none';
-            ring.style.cssText = `left:${x * 100}%;top:${y * 100}%;transform:translate(-50%,-50%)`;
-            cv.parentNode.appendChild(ring); setTimeout(() => ring.remove(), 700);
+        async function tapFocus(e) {
             const tr = state.stream && state.stream.getVideoTracks()[0];
-            try { await tr.applyConstraints({ advanced: [{ focusMode: 'single-shot', pointsOfInterest: [{ x, y }] }] }); } catch (e) { }
-        }
-        function countdown(sec) {
-            return new Promise(res => {
-                const o = document.createElement('div');
-                o.className = 'fixed inset-0 z-[65] flex items-center justify-center pointer-events-none text-white font-serif text-9xl drop-shadow-2xl';
-                o.setAttribute('aria-live', 'assertive'); document.body.appendChild(o);
-                let n = sec; (function tick() { if (n <= 0) { o.remove(); res(); return; } o.textContent = n--; setTimeout(tick, 1000); })();
-            });
-        }
-        let timerBusy = false;
-        async function capturePhoto() {
-            if (timerBusy) return;
-            if (state.timer > 0 && state.stream) { timerBusy = true; await countdown(state.timer); timerBusy = false; }
-            _capturePhotoNow();
-        }
-
-        /* ---- Review: caption + frame ---- */
-        function openReviewScreen() {
-            const t = I18N[state.lang];
-            state.caption = ''; if ($('caption-input')) $('caption-input').value = '';
-            renderFramePicker();
-            $('review-shot-number').textContent = t.shotOf(state.photos.length + 1);
-            $('review-image').src = state.pendingDataUrl;
-            switchScreen('review');
-        }
-        function renderFramePicker() {
-            const el = $('frame-picker'); if (!el) return;
-            el.innerHTML = Object.entries(FRAMES).map(([k, f]) => `<button type="button" role="radio" aria-checked="${k === state.frame}" aria-label="Frame ${f.name}" onclick="setFrame('${k}')" class="flex-1 py-2 rounded-lg text-[11px] font-bold border-2 ${k === state.frame ? 'border-gold' : 'border-transparent'}" style="background:${f.bg};color:${f.fg}">${f.name}</button>`).join('');
-        }
-        function refreshPrint() { if (!state.photoBuf) return; state.pendingDataUrl = renderFramedPrint(); $('review-image').src = state.pendingDataUrl; }
-        function setFrame(k) { state.frame = k; renderFramePicker(); refreshPrint(); }
-        let capTimer;
-        function onCaptionInput(v) { state.caption = v.slice(0, 40); clearTimeout(capTimer); capTimer = setTimeout(refreshPrint, 150); }
-
-        /* ---- Master reset (H-1) ---- */
-        async function wipeLocal() {
-            try { await idb.clear(); } catch (e) { }
-            state.photos = []; state.drivePhotos = []; state.guestName = '';
-            ['wedding_cam_owned_name', 'wedding_instax_device_id', STORAGE_KEYS.DRIVE_CACHE, STORAGE_KEYS.GUEST_NAME].forEach(k => localStorage.removeItem(k));
-            const gi = $('guest-name-input'); if (gi) gi.value = '';
-            updateQuotaUI(); try { renderBrideGuestPreview(); } catch (e) { }
-        }
-        async function checkEpoch(isInitial = false) { // HP yang pernah dipakai sebelum reset otomatis dibersihkan & sinkron OPEN_AT
+            if (!tr || !tr.getCapabilities) return;
+            const caps = tr.getCapabilities();
+            if (!Array.isArray(caps.focusMode) || !caps.focusMode.includes('single-shot')) return;
             try {
-                const r = await postApi({ action: 'epoch' });
-                if (r.status !== 'ok') return;
-                if (r.now) state.timeOffset = r.now - Date.now();
-                if (r.openAt) {
-                    state.openAt = Number(r.openAt);
-                    localStorage.setItem('wedding_cam_open_at', String(state.openAt));
+                await tr.applyConstraints({ advanced: [{ focusMode: 'single-shot' }] });
+            } catch (err) { /* ignore unsupported tap-to-focus */ }
+        }
+
+        /* ---- Kamera: auto resolusi tertinggi (hingga 4K), auto-exposure/focus/WB, zoom, timer, senter ---- */
+        async function initCameraStream() {
+            stopCameraStream();
+            const video = $('camera-video'), fb = $('camera-fallback'), cv = $('viewfinder-canvas'), badge = $('cam-res-badge');
+            const profiles = [
+                { width: { ideal: 3840, min: 1920 }, height: { ideal: 2160, min: 1080 } },
+                { width: { ideal: 2560 }, height: { ideal: 1440 } },
+                { width: { ideal: 1920 }, height: { ideal: 1080 } },
+                {}
+            ];
+            let stream = null;
+            for (const res of profiles) {
+                try {
+                    stream = await navigator.mediaDevices.getUserMedia({
+                        video: {
+                            facingMode: { ideal: state.facingMode },
+                            ...res,
+                            frameRate: { ideal: 30 }
+                        },
+                        audio: false
+                    });
+                    if (stream) break;
+                } catch (e) { /* coba profil resolusi berikutnya */ }
+            }
+
+            if (!stream) {
+                console.warn('Kamera tidak tersedia');
+                state.stream = null;
+                fb.classList.remove('hidden');
+                return;
+            }
+
+            try {
+                state.stream = stream;
+                video.srcObject = stream;
+                video.muted = true;
+                video.setAttribute('playsinline', '');
+                await video.play();
+                fb.classList.add('hidden');
+
+                const track = stream.getVideoTracks()[0];
+                const caps = (track.getCapabilities && track.getCapabilities()) || {};
+                const settings = (track.getSettings && track.getSettings()) || {};
+
+                // Aktifkan mode kualitas otomatis terbaik (Continuous AF, AE, AWB & resolusi maks sensor)
+                const autoAdv = {};
+                if (Array.isArray(caps.focusMode) && caps.focusMode.includes('continuous')) autoAdv.focusMode = 'continuous';
+                if (Array.isArray(caps.exposureMode) && caps.exposureMode.includes('continuous')) autoAdv.exposureMode = 'continuous';
+                if (Array.isArray(caps.whiteBalanceMode) && caps.whiteBalanceMode.includes('continuous')) autoAdv.whiteBalanceMode = 'continuous';
+
+                const maxW = caps.width && caps.width.max ? caps.width.max : 3840;
+                const maxH = caps.height && caps.height.max ? caps.height.max : 2160;
+                try {
+                    await track.applyConstraints({
+                        width: { ideal: Math.min(maxW, 4096) },
+                        height: { ideal: Math.min(maxH, 3072) },
+                        advanced: Object.keys(autoAdv).length ? [autoAdv] : undefined
+                    });
+                } catch (e) { /* sebagian browser mobile tidak mengizinkan post-applyConstraints */ }
+
+                const actualSettings = (track.getSettings && track.getSettings()) || settings;
+                const w = actualSettings.width || video.videoWidth || 0;
+                const h = actualSettings.height || video.videoHeight || 0;
+                if (badge && w > 0) {
+                    const maxDim = Math.max(w, h);
+                    badge.textContent = maxDim >= 3000 ? `4K (${w}×${h})` : maxDim >= 1900 ? `Full HD (${w}×${h})` : `${w}×${h}`;
                 }
-                state.gateSynced = true;
-                let changed = false;
-                if (r.coupleNames && r.coupleNames !== state.settings.coupleNames) { state.settings.coupleNames = r.coupleNames; changed = true; }
-                if (r.weddingDate && r.weddingDate !== state.settings.weddingDate) { state.settings.weddingDate = r.weddingDate; changed = true; }
-                if (changed) {
-                    localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(state.settings));
-                    $('display-couple-names').textContent = state.settings.coupleNames;
-                    $('display-wedding-date').textContent = state.settings.weddingDate;
-                    const gateTitle = document.querySelector('#gate h1');
-                    if (gateTitle) gateTitle.textContent = state.settings.coupleNames;
-                }
-                if (!isInitial) tickGate();
-                if (r.epoch !== (localStorage.getItem('wedding_cam_epoch') || '0')) await wipeLocal();
-                localStorage.setItem('wedding_cam_epoch', r.epoch);
-            } catch (e) {
-                state.gateSynced = true;
-                if (!isInitial) tickGate();
+
+                state.torch = false;
+                $('btn-torch').classList.toggle('hidden', !caps.torch);
+                cv.onclick = tapFocus;
+                startViewfinderCanvasLoop();
+            } catch (err) {
+                console.warn('Kamera gagal diputar:', err);
+                state.stream = null;
+                fb.classList.remove('hidden');
             }
         }
+
+        function countdown(sec) {
+            return new Promise(resolve => {
+                const parent = $('viewfinder-canvas')?.parentElement;
+                if (!parent) { resolve(); return; }
+                const badge = document.createElement('div');
+                badge.className = 'absolute inset-0 flex items-center justify-center bg-black/40 text-white font-mono text-6xl font-bold z-20 pointer-events-none';
+                parent.appendChild(badge);
+                let rem = sec;
+                badge.textContent = rem;
+                const iv = setInterval(() => {
+                    rem -= 1;
+                    if (rem <= 0) {
+                        clearInterval(iv);
+                        badge.remove();
+                        resolve();
+                    } else {
+                        badge.textContent = rem;
+                    }
+                }, 1000);
+            });
+        }
+
+        let timerBusy = false;
+        async function capturePhoto() {
+            if (timerBusy || isCapturing) return;
+            if (state.timer > 0 && state.stream) { timerBusy = true; await countdown(state.timer); timerBusy = false; }
+            await _capturePhotoNow();
+        }
+
+        async function wipeLocal() {
+            try { await idb.clear(); } catch (e) {}
+            state.photos = [];
+            state.drivePhotos = [];
+            localStorage.removeItem(STORAGE_KEYS.PHOTOS);
+            localStorage.removeItem(STORAGE_KEYS.DRIVE_CACHE);
+            localStorage.removeItem('wedding_cam_owned_name');
+            updateQuotaUI();
+            if ($('bride-grouped-list')) renderBrideGuestPreview();
+        }
+
+        async function checkEpoch(initial = false) {
+            try {
+                const r = await postApi({ action: 'epoch' });
+                if (!r || r.status !== 'ok') return;
+                if (r.openAt) {
+                    state.openAt = Number(r.openAt) || state.openAt;
+                    localStorage.setItem('wedding_cam_open_at', String(state.openAt));
+                }
+                if (r.now) {
+                    state.timeOffset = Number(r.now) - Date.now();
+                }
+                let updated = false;
+                if (r.coupleNames && r.coupleNames !== state.settings.coupleNames) {
+                    state.settings.coupleNames = r.coupleNames;
+                    updated = true;
+                }
+                if (r.weddingDate && r.weddingDate !== state.settings.weddingDate) {
+                    state.settings.weddingDate = r.weddingDate;
+                    updated = true;
+                }
+                if (updated) {
+                    localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(state.settings));
+                    const cEl = $('display-couple-names');
+                    const dEl = $('display-wedding-date');
+                    if (cEl) cEl.textContent = state.settings.coupleNames;
+                    if (dEl) dEl.textContent = state.settings.weddingDate;
+                }
+                const ep = String(r.epoch || '0');
+                const cur = localStorage.getItem('wedding_cam_epoch');
+                if (cur === null) {
+                    localStorage.setItem('wedding_cam_epoch', ep);
+                } else if (ep !== '0' && cur !== ep) {
+                    await wipeLocal();
+                    localStorage.setItem('wedding_cam_epoch', ep);
+                }
+            } catch (e) { /* offline fallback */ }
+            finally {
+                if (initial) {
+                    state.gateSynced = true;
+                    tickGate();
+                }
+            }
+        }
+
+        async function downloadZip(guestKey) {
+            if (typeof JSZip === 'undefined') {
+                showToast('Pustaka ZIP belum siap.', 'error');
+                return;
+            }
+            const all = getMergedPhotos().filter(p => !p.hidden || state.showHidden);
+            const items = guestKey ? all.filter(p => normalizeGuestKey(p.guestName) === guestKey) : all;
+            if (!items.length) {
+                showToast('Tidak ada foto untuk diunduh.', 'warning');
+                return;
+            }
+            showToast(`Menyiapkan ZIP (${items.length} foto)...`, 'info');
+            try {
+                const zip = new JSZip();
+                for (let i = 0; i < items.length; i++) {
+                    const f = await itemFile(items[i]);
+                    zip.file(f.name, f);
+                }
+                const blob = await zip.generateAsync({ type: 'blob' });
+                const label = guestKey ? guestKey.replace(/ /g, '-') : 'semua-tamu';
+                saveFile(new File([blob], `MemoryLens_${label}.zip`, { type: 'application/zip' }));
+                showToast('ZIP berhasil diunduh!', 'success');
+            } catch (e) {
+                showToast('Gagal membuat file ZIP.', 'error');
+            }
+        }
+
         function openMasterReset() {
             if ($('mr-dialog')) return;
             const d = document.createElement('div');
@@ -2163,12 +2284,13 @@
                 <input id="mr-pwd" type="password" autocomplete="off" placeholder="Password admin" aria-label="Password admin" class="${inp}">
                 <input id="mr-confirm" type="text" autocomplete="off" placeholder="Ketik HAPUS SEMUA" aria-label="Konfirmasi" class="${inp}">
                 <div class="flex gap-2">
-                    <button type="button" onclick="document.getElementById('mr-dialog').remove()" class="flex-1 py-2.5 rounded-xl bg-stone-200 text-charcoal text-xs font-bold">Batal</button>
-                    <button type="button" id="mr-go" onclick="doMasterReset()" class="flex-1 py-2.5 rounded-xl bg-rose-700 text-white text-xs font-bold">Hapus Semua</button>
-                </div></div>`;
+                    <button type="button" onclick="$('mr-dialog').remove()" class="flex-1 py-2.5 rounded-xl bg-stone-100 text-stone-700 font-semibold text-xs cursor-pointer">Batal</button>
+                    <button type="button" id="mr-go" onclick="doMasterReset()" class="flex-1 py-2.5 rounded-xl bg-rose-700 text-white font-bold text-xs cursor-pointer">Hapus Semua</button>
+                </div>
+            </div>`;
             document.body.appendChild(d);
-            $('mr-pwd').focus();
         }
+
         async function doMasterReset() {
             const pwd = $('mr-pwd').value, ok = $('mr-confirm').value.trim().toUpperCase() === 'HAPUS SEMUA';
             if (!pwd) { showToast('Masukkan password admin.', 'warning'); return; }
